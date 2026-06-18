@@ -26,6 +26,9 @@ jobs:
 
       - run: flutter pub get
 
+      - name: Create .env placeholder for CI
+        run: echo "GEMINI_API_KEY=placeholder" > .env
+
       - run: flutter analyze
 
       - run: flutter test

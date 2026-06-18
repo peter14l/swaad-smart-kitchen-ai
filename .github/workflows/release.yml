@@ -39,6 +39,9 @@ jobs:
           echo "keyAlias=\${{ secrets.SIGNING_KEY_ALIAS }}" >> android/key.properties
           echo "storeFile=../app/swaad-release-keystore.jks" >> android/key.properties
 
+      - name: Create .env placeholder for CI
+        run: echo "GEMINI_API_KEY=placeholder" > .env
+
       - name: Build release APKs (split per ABI)
         run: flutter build apk --release --split-per-abi
 
