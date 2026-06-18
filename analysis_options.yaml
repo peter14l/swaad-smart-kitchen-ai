@@ -1,0 +1,34 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  errors:
+    # Ignore deprecations and specific type checks
+    always_specify_types: ignore
+    deprecated_member_use: ignore
+    todo: ignore
+
+    # Ignore formatting and style rules that might cause build blocker
+    unnecessary_final: ignore
+    public_member_api_docs: ignore
+    prefer_const_constructors: ignore
+    prefer_final_fields: ignore
+    prefer_final_locals: ignore
+    use_key_in_widget_constructors: ignore
+    avoid_print: ignore
+    sort_child_properties_last: ignore
+    prefer_relative_imports: ignore
+    unnecessary_this: ignore
+    use_null_aware_elements: ignore
+    use_super_parameters: ignore
+
+linter:
+  rules:
+    always_specify_types: false
+    public_member_api_docs: false
+    prefer_const_constructors: false
+    prefer_final_locals: false
+    prefer_final_fields: false
+    use_key_in_widget_constructors: false
+    avoid_print: false
+    unnecessary_final: false
+    use_super_parameters: false

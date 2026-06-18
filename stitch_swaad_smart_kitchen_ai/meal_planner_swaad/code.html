@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Swaad - Weekly Meal Planner</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&amp;family=Open+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container": "#f4eddd",
+                    "surface-container-highest": "#e9e2d2",
+                    "on-primary-container": "#693800",
+                    "surface": "#fff9ec",
+                    "on-primary-fixed-variant": "#6d3a00",
+                    "secondary": "#056e00",
+                    "on-tertiary-fixed": "#001e2c",
+                    "primary-fixed-dim": "#ffb77a",
+                    "on-tertiary": "#ffffff",
+                    "outline": "#887364",
+                    "on-secondary-fixed-variant": "#035300",
+                    "on-background": "#1e1c12",
+                    "tertiary-container": "#93b7ce",
+                    "tertiary-fixed": "#c4e7ff",
+                    "surface-dim": "#e0dac9",
+                    "on-error": "#ffffff",
+                    "on-tertiary-container": "#24485c",
+                    "surface-container-high": "#eee8d7",
+                    "tertiary": "#3f6377",
+                    "inverse-primary": "#ffb77a",
+                    "surface-container-low": "#faf3e2",
+                    "tertiary-fixed-dim": "#a7cbe3",
+                    "on-secondary": "#ffffff",
+                    "on-surface-variant": "#554336",
+                    "surface-bright": "#fff9ec",
+                    "surface-tint": "#8f4e00",
+                    "primary-fixed": "#ffdcc2",
+                    "on-error-container": "#93000a",
+                    "error-container": "#ffdad6",
+                    "surface-variant": "#e9e2d2",
+                    "outline-variant": "#dbc2b0",
+                    "on-secondary-fixed": "#012200",
+                    "secondary-fixed-dim": "#72de5c",
+                    "on-tertiary-fixed-variant": "#264b5f",
+                    "on-secondary-container": "#067500",
+                    "on-primary-fixed": "#2e1500",
+                    "background": "#fff9ec",
+                    "secondary-container": "#8dfc75",
+                    "on-surface": "#1e1c12",
+                    "on-primary": "#ffffff",
+                    "primary-container": "#ff9933",
+                    "inverse-surface": "#333025",
+                    "secondary-fixed": "#8dfc75",
+                    "primary": "#8f4e00",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-on-surface": "#f7f0df",
+                    "error": "#ba1a1a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xl": "32px",
+                    "lg": "24px",
+                    "md": "16px",
+                    "gutter": "16px",
+                    "container-margin": "20px",
+                    "base": "4px",
+                    "xs": "8px",
+                    "sm": "12px"
+            },
+            "fontFamily": {
+                    "headline-xl": ["Be Vietnam Pro"],
+                    "body-sm": ["Open Sans"],
+                    "label-md": ["Open Sans"],
+                    "headline-md": ["Be Vietnam Pro"],
+                    "body-md": ["Open Sans"],
+                    "body-lg": ["Open Sans"],
+                    "headline-lg-mobile": ["Be Vietnam Pro"],
+                    "headline-lg": ["Be Vietnam Pro"]
+            },
+            "fontSize": {
+                    "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .meal-card-shadow {
+            box-shadow: 0 4px 12px rgba(46, 82, 102, 0.08);
+        }
+        .paisley-pattern {
+            background-image: radial-gradient(circle at 2px 2px, rgba(143, 78, 0, 0.05) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen font-body-md overflow-x-hidden paisley-pattern">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface dark:bg-surface-dim flex justify-between items-center px-container-margin py-sm">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim cursor-pointer hover:opacity-80 transition-opacity active:scale-95 transition-transform" data-icon="menu">menu</span>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary dark:text-primary-fixed-dim">Swaad</h1>
+</div>
+<div class="flex items-center gap-sm">
+<div class="relative">
+<span class="material-symbols-outlined text-on-surface-variant dark:text-on-surface-variant cursor-pointer" data-icon="notifications">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-primary rounded-full"></span>
+</div>
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional user profile portrait of a woman in her 30s with an inviting smile, set against a warm, soft-focus kitchen background. The lighting is bright and natural, aligning with the light-mode Swaad brand aesthetic using warm cream and saffron tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAM6rTDnNB4O95wIkrjDAH0o3wZD87W9fxBOmaO54S7o8Wc5Dh87cZmo47VxdBWouGAbgRM9T9aFaNZUo59GTnQOTGAkKAmU8KB-9Qj0kFnPpauJTC51CT419hTdOC38-tzI8jYwBmONTVE5Hq6xKtO1MX8syijxCMDlSInU08Fie53EzMXB5sTUPGbq2lQH2RcznX4jCUhWjqzdBfC92pFTx7WbeHY_8vLIN9uqmgsI1gV9-pXa7CufUgarHO5K1kl-m1wbhZ7ynFb"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-20 pb-32 px-container-margin max-w-7xl mx-auto">
+<!-- Header Section -->
+<section class="mb-lg">
+<div class="flex justify-between items-end mb-md">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Weekly Planner</h2>
+<p class="text-on-surface-variant font-body-md">Personalized meals for Oct 23 - Oct 29</p>
+</div>
+<button class="bg-secondary-container text-on-secondary-container px-md py-sm rounded-full flex items-center gap-xs font-label-md text-label-md active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-md" data-icon="shopping_cart">shopping_cart</span>
+                    24 Items
+                </button>
+</div>
+<!-- Bento-style Summary Stats -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-md mb-xl">
+<div class="bg-surface-container-low p-md rounded-xl meal-card-shadow flex flex-col justify-center border border-outline-variant/30">
+<span class="text-on-surface-variant font-label-md text-label-md">Avg. Daily Cal</span>
+<span class="font-headline-md text-headline-md text-primary">1,850</span>
+</div>
+<div class="bg-surface-container-low p-md rounded-xl meal-card-shadow flex flex-col justify-center border border-outline-variant/30">
+<span class="text-on-surface-variant font-label-md text-label-md">Protein Goal</span>
+<span class="font-headline-md text-headline-md text-secondary">75g</span>
+</div>
+<div class="bg-surface-container-low p-md rounded-xl meal-card-shadow flex flex-col justify-center border border-outline-variant/30">
+<span class="text-on-surface-variant font-label-md text-label-md">Est. Prep Time</span>
+<span class="font-headline-md text-headline-md text-tertiary">45m</span>
+</div>
+<div class="bg-surface-container-low p-md rounded-xl meal-card-shadow flex flex-col justify-center border border-outline-variant/30">
+<span class="text-on-surface-variant font-label-md text-label-md">Budget Score</span>
+<span class="font-headline-md text-headline-md text-primary">9.2</span>
+</div>
+</div>
+</section>
+<!-- Weekly Planner Grid -->
+<div class="grid grid-cols-1 md:grid-cols-7 gap-md">
+<!-- Day Template (Repeating for 7 days) -->
+<!-- Monday -->
+<div class="flex flex-col gap-sm">
+<div class="text-center py-xs bg-primary-container/20 rounded-lg mb-xs">
+<p class="font-label-md text-label-md text-primary uppercase tracking-wider">Mon</p>
+<p class="font-headline-md text-headline-md text-on-surface">23</p>
+</div>
+<!-- Breakfast -->
+<div class="group relative bg-white rounded-xl overflow-hidden meal-card-shadow border border-outline-variant/20 hover:border-primary/50 transition-colors cursor-pointer">
+<div class="h-20 w-full overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A macro food photograph of a vibrant Masala Omelet with fresh cilantro and green chilies, served on a rustic clay plate. The lighting is warm and golden, highlighting the texture of the eggs and the freshness of the vegetables. The background is a minimalist cream surface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-CWzCvuLW0QI3yuWosTvrv_hmzSdq2B1R4pv9kR0AsTae9b-tik7QEVmysuLFFbPYRbMIXkqDkEU4ZxlPes2GXC7HX7w1DK03aUCDoxzXWbeYrSGfEXsbXcC8231EuAkYctBpZl-HoLAnw1gaf4Qs3p3964deh4Gh6L7jJuD4E42LA5teeUB81TxCNTtD3UBI5SaA3fg1eWTOzBCvAfo8zk3CfZrPInYlBcconATDyigqnjTfBI5tzkSMIHeoZFINJFphsQJgKjhR"/>
+</div>
+<div class="p-xs">
+<span class="text-[10px] font-bold text-primary-fixed-variant uppercase">Breakfast</span>
+<h4 class="text-label-md font-bold truncate">Masala Omelet</h4>
+<div class="flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[12px] text-on-surface-variant" data-icon="schedule">schedule</span>
+<span class="text-[10px] text-on-surface-variant">10m</span>
+</div>
+</div>
+</div>
+<!-- Lunch -->
+<div class="group relative bg-white rounded-xl overflow-hidden meal-card-shadow border border-outline-variant/20 hover:border-primary/50 transition-colors cursor-pointer">
+<div class="h-20 w-full overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A top-down view of a classic North Indian Thali featuring creamy Paneer Tikka Masala, buttered roti, and a side of cucumber raita. The dish is presented in polished stainless steel bowls on a wooden table, lit by soft natural morning light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGXOUx2K_-hXAnEFfYvORfadZbVNTeKB_c1-X3WhZm1C6tDTl_SRYJoiavgP9g7BJ7WSLQkuC5k0werlY7ySY5v3MV3MkUdJILtI6ylSCiZPBqtczckAF5XXjDg6lJZKzrhwFPSgKUvs8h-_FaWDT1cN88_6ug37TSy8rSyBGTS1l6FX9Qk61G5G-7i1oFvOhjl_mK7O41VfVqQZDex7rIRL_0ofC-OXg6fxYgjeX8cE1ZpVq_rIhewJqf_amVERi3fgymmJOwnJuC"/>
+</div>
+<div class="p-xs">
+<span class="text-[10px] font-bold text-primary-fixed-variant uppercase">Lunch</span>
+<h4 class="text-label-md font-bold truncate">Paneer Tikka</h4>
+<div class="flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[12px] text-on-surface-variant" data-icon="schedule">schedule</span>
+<span class="text-[10px] text-on-surface-variant">25m</span>
+</div>
+</div>
+</div>
+<!-- Dinner -->
+<div class="group relative bg-white rounded-xl overflow-hidden meal-card-shadow border border-outline-variant/20 hover:border-primary/50 transition-colors cursor-pointer">
+<div class="h-20 w-full overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A steaming bowl of comforting Dal Tadka with a swirl of cream and toasted cumin seeds, served alongside fragrant basmati rice. The lighting is moody yet warm, emphasizing the rich yellow and orange colors of the dal. Elegant and minimalist composition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5xjpQybjZiZKeB0YDWiUx2f0uXB6orMGTy8qX4ZoLUY6T-Qf48BZnz4W8q2f8XTJfQtRFEC9vwzCgw8MZJOKR--letL8ihwGtx4os8QQr77ujELzEDzACYULeM-8rR9P10zlrqn-75USl7FUrnH0nK6m6xUkfBbwDLtFuAb54A9r34pKc_ahikl5q8hm8nHAjF-QWDdWuoXtSos_JuTAu-WF--g0AVMvjtgPS2b4BYB2eEe0-iNEyl8ArEiFvncd1UVk36K-6mc3B"/>
+</div>
+<div class="p-xs">
+<span class="text-[10px] font-bold text-primary-fixed-variant uppercase">Dinner</span>
+<h4 class="text-label-md font-bold truncate">Dal Tadka &amp; Rice</h4>
+<div class="flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[12px] text-on-surface-variant" data-icon="schedule">schedule</span>
+<span class="text-[10px] text-on-surface-variant">30m</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Tuesday -->
+<div class="flex flex-col gap-sm">
+<div class="text-center py-xs bg-surface-container rounded-lg mb-xs">
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Tue</p>
+<p class="font-headline-md text-headline-md text-on-surface">24</p>
+</div>
+<div class="bg-surface-container-highest/40 border-2 border-dashed border-outline-variant rounded-xl flex items-center justify-center py-xl">
+<span class="material-symbols-outlined text-outline-variant" data-icon="add_circle">add_circle</span>
+</div>
+<div class="group relative bg-white rounded-xl overflow-hidden meal-card-shadow border border-outline-variant/20 hover:border-primary/50 transition-colors cursor-pointer">
+<div class="h-20 w-full overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Healthy South Indian breakfast of fluffy Idli and spicy Sambar served on a green banana leaf. High contrast lighting with focus on the steam rising from the sambar. Crisp, clean, and vibrant culinary photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuByvf1ZHiFNyvJA048jve7kGDaZXoC_1ugFXNCt6-Ik216-Vpanx6NU_2EDv5qDe-UjpVf1hSqKM6KWTFnpum4CBQOaA1xswscwfaKWTnc4FT6hGP5GZSFP3SuXyQZi6x2g4GrNjBPT50UuOBcqZ0QpZ5XEZAOSrBSSqEV_xgtpcNY5n64fkOjSzP7TWf1iwelt6uc3-Q6NPEVwR5kOjlxkcfiYIZrPROaRWsR0oxzrkMKfUAmExVIhq8yCZv0VIOir8wrYG2Tr5Phs"/>
+</div>
+<div class="p-xs">
+<span class="text-[10px] font-bold text-primary-fixed-variant uppercase">Lunch</span>
+<h4 class="text-label-md font-bold truncate">Idli Sambar</h4>
+<div class="flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[12px] text-on-surface-variant" data-icon="schedule">schedule</span>
+<span class="text-[10px] text-on-surface-variant">20m</span>
+</div>
+</div>
+</div>
+<div class="group relative bg-white rounded-xl overflow-hidden meal-card-shadow border border-outline-variant/20 hover:border-primary/50 transition-colors cursor-pointer">
+<div class="h-20 w-full overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A delicious Vegetable Biryani with colorful bell peppers, carrots, and peas, garnished with fried onions and mint leaves. Served with chilled onion raita in a copper bowl. Professional studio lighting on a warm background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD59qh628IgiXcafbLBzn9I7HHg8XJYH3ouvOPFZTjW9ERLT_pSB6NDe78q87bDWdHIvgGiGNF1bnQx2322TpDxHMcX8_ee7ztGSKV_R4mHBZbVc7i6Go4OQO8uaT-2LB1G4d5DDimNRfWkTfP0ZuDzXwTKyL-YsoCNVEq1zBuWL7DT9mL4RuWoqE1Gda0irAiYGg3cnJWpYoIFpWDhnmbBpzxOmhG03rqOlCEd7thlbi61v4iv7fzzpPeyPZHXOCq-aEngnSsqVzTw"/>
+</div>
+<div class="p-xs">
+<span class="text-[10px] font-bold text-primary-fixed-variant uppercase">Dinner</span>
+<h4 class="text-label-md font-bold truncate">Veg Biryani</h4>
+<div class="flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[12px] text-on-surface-variant" data-icon="schedule">schedule</span>
+<span class="text-[10px] text-on-surface-variant">45m</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Wednesday to Sunday placeholder groups -->
+<div class="hidden md:flex flex-col gap-sm opacity-60">
+<div class="text-center py-xs bg-surface-container rounded-lg mb-xs">
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Wed</p>
+<p class="font-headline-md text-headline-md text-on-surface">25</p>
+</div>
+<div class="h-32 bg-surface-container-highest rounded-xl animate-pulse"></div>
+<div class="h-32 bg-surface-container-highest rounded-xl animate-pulse"></div>
+<div class="h-32 bg-surface-container-highest rounded-xl animate-pulse"></div>
+</div>
+<div class="hidden md:flex flex-col gap-sm opacity-40">
+<div class="text-center py-xs bg-surface-container rounded-lg mb-xs">
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Thu</p>
+<p class="font-headline-md text-headline-md text-on-surface">26</p>
+</div>
+<div class="h-32 bg-surface-container-highest rounded-xl animate-pulse"></div>
+<div class="h-32 bg-surface-container-highest rounded-xl animate-pulse"></div>
+<div class="h-32 bg-surface-container-highest rounded-xl animate-pulse"></div>
+</div>
+<div class="hidden md:flex flex-col gap-sm opacity-30">
+<div class="text-center py-xs bg-surface-container rounded-lg mb-xs">
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Fri</p>
+<p class="font-headline-md text-headline-md text-on-surface">27</p>
+</div>
+<div class="h-32 bg-surface-container-highest rounded-xl animate-pulse"></div>
+</div>
+<div class="hidden md:flex flex-col gap-sm opacity-20">
+<div class="text-center py-xs bg-surface-container rounded-lg mb-xs">
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Sat</p>
+<p class="font-headline-md text-headline-md text-on-surface">28</p>
+</div>
+<div class="h-32 bg-surface-container-highest rounded-xl animate-pulse"></div>
+</div>
+<div class="hidden md:flex flex-col gap-sm opacity-10">
+<div class="text-center py-xs bg-surface-container rounded-lg mb-xs">
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Sun</p>
+<p class="font-headline-md text-headline-md text-on-surface">29</p>
+</div>
+<div class="h-32 bg-surface-container-highest rounded-xl animate-pulse"></div>
+</div>
+</div>
+<!-- AI Suggest Floating Section -->
+<div class="fixed bottom-24 left-1/2 -translate-x-1/2 w-full max-w-sm px-container-margin z-40">
+<button class="w-full bg-primary-container text-on-primary-container font-headline-md text-headline-md py-md rounded-full shadow-lg flex items-center justify-center gap-md hover:bg-primary-container/90 active:scale-95 transition-all group overflow-hidden relative">
+<span class="absolute inset-0 bg-white/20 -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></span>
+<span class="material-symbols-outlined text-headline-md" data-icon="auto_awesome">auto_awesome</span>
+                AI Suggest Full Week
+            </button>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-surface-container/80 dark:bg-surface-container-highest/80 backdrop-blur-md flex justify-around items-center px-xs py-sm pb-safe shadow-lg rounded-t-xl">
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest/50 transition-colors p-xs rounded-lg">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest/50 transition-colors p-xs rounded-lg">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+<span class="font-label-md text-label-md">Search</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest/50 transition-colors p-xs rounded-lg">
+<span class="material-symbols-outlined" data-icon="shopping_basket">shopping_basket</span>
+<span class="font-label-md text-label-md">Pantry</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest/50 transition-colors p-xs rounded-lg">
+<span class="material-symbols-outlined" data-icon="restaurant_menu">restaurant_menu</span>
+<span class="font-label-md text-label-md">Recipes</span>
+</div>
+<div class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim font-bold transition-all p-xs rounded-lg active:scale-90 duration-200">
+<span class="material-symbols-outlined" data-icon="calendar_month" data-weight="fill">calendar_month</span>
+<span class="font-label-md text-label-md">Planner</span>
+</div>
+</nav>
+<script>
+        // Simple micro-interaction for meal cards
+        document.querySelectorAll('.group.relative.bg-white').forEach(card => {
+            card.addEventListener('click', () => {
+                card.classList.toggle('ring-2');
+                card.classList.toggle('ring-primary');
+            });
+        });
+
+        // AI Suggest Button effect
+        const aiBtn = document.querySelector('button[class*="AI Suggest"]');
+        if(aiBtn) {
+            aiBtn.addEventListener('mousedown', () => {
+                aiBtn.style.transform = 'scale(0.95)';
+            });
+            aiBtn.addEventListener('mouseup', () => {
+                aiBtn.style.transform = 'scale(1)';
+            });
+        }
+    </script>
+</body></html>

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Swaad - Smart Shopping List</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&amp;family=Open+Sans:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-dim": "#e0dac9",
+            "surface-bright": "#fff9ec",
+            "primary-fixed": "#ffdcc2",
+            "on-primary": "#ffffff",
+            "on-surface": "#1e1c12",
+            "tertiary-container": "#93b7ce",
+            "on-tertiary-fixed": "#001e2c",
+            "on-error": "#ffffff",
+            "on-tertiary-container": "#24485c",
+            "outline": "#887364",
+            "on-error-container": "#93000a",
+            "tertiary-fixed-dim": "#a7cbe3",
+            "surface-container-lowest": "#ffffff",
+            "inverse-on-surface": "#f7f0df",
+            "on-primary-container": "#693800",
+            "secondary": "#056e00",
+            "background": "#fff9ec",
+            "primary-container": "#ff9933",
+            "on-tertiary-fixed-variant": "#264b5f",
+            "on-primary-fixed-variant": "#6d3a00",
+            "surface-container-highest": "#e9e2d2",
+            "surface-container-high": "#eee8d7",
+            "on-surface-variant": "#554336",
+            "surface-tint": "#8f4e00",
+            "on-secondary-fixed-variant": "#035300",
+            "on-background": "#1e1c12",
+            "secondary-fixed": "#8dfc75",
+            "surface-container-low": "#faf3e2",
+            "surface-container": "#f4eddd",
+            "on-tertiary": "#ffffff",
+            "inverse-surface": "#333025",
+            "inverse-primary": "#ffb77a",
+            "primary": "#8f4e00",
+            "tertiary": "#3f6377",
+            "secondary-container": "#8dfc75",
+            "on-secondary": "#ffffff",
+            "error": "#ba1a1a",
+            "tertiary-fixed": "#c4e7ff",
+            "secondary-fixed-dim": "#72de5c",
+            "on-secondary-fixed": "#012200",
+            "error-container": "#ffdad6",
+            "surface-variant": "#e9e2d2",
+            "on-secondary-container": "#067500",
+            "surface": "#fff9ec",
+            "primary-fixed-dim": "#ffb77a",
+            "on-primary-fixed": "#2e1500",
+            "outline-variant": "#dbc2b0"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "sm": "12px",
+            "xs": "8px",
+            "lg": "24px",
+            "xl": "32px",
+            "gutter": "16px",
+            "container-margin": "20px",
+            "base": "4px",
+            "md": "16px"
+          },
+          "fontFamily": {
+            "headline-md": ["Be Vietnam Pro"],
+            "body-sm": ["Open Sans"],
+            "body-md": ["Open Sans"],
+            "headline-lg": ["Be Vietnam Pro"],
+            "body-lg": ["Open Sans"],
+            "label-md": ["Open Sans"],
+            "headline-lg-mobile": ["Be Vietnam Pro"],
+            "headline-xl": ["Be Vietnam Pro"]
+          },
+          "fontSize": {
+            "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+            "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+            "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+            "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+            "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+            "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+            "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+            "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "600"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .custom-checkbox:checked + label .check-icon {
+      display: flex;
+    }
+    .custom-checkbox:checked + label {
+      text-decoration: line-through;
+      opacity: 0.6;
+    }
+    .mandala-pattern {
+      background-image: radial-gradient(circle, #8f4e0011 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .saffron-gradient {
+      background: linear-gradient(135deg, #ff9933 0%, #8f4e00 100%);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen pb-32 mandala-pattern">
+<!-- Top App Bar -->
+<header class="w-full top-0 z-40 bg-surface flex justify-between items-center px-container-margin py-sm sticky">
+<div class="flex items-center gap-md">
+<button class="hover:opacity-80 transition-opacity active:scale-95 transition-transform text-primary">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">Swaad</h1>
+</div>
+<div class="flex items-center gap-md">
+<button class="text-primary hover:opacity-80 transition-opacity" title="Sync with Pantry">
+<span class="material-symbols-outlined" data-icon="sync">sync</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center overflow-hidden border border-primary/20">
+<img class="w-full h-full object-cover" data-alt="A professional user profile photo of a happy woman in a modern kitchen setting, vibrant warm lighting, high-quality photography, soft focus background with traditional Indian decor elements like copper vessels and warm textiles." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9wu1x8Hnrg7OHJowA-wME7sa4CHAvpxmXUlvFGpI8KmA8DJICN5BQjf95oSAVS_DfTcGKDldTIJnjBjH8wEtPBMMzTwyfGjaGbPxQHvZtHqhssosb-xiyplvKiKLXJsRSMbL76p9xh9DNaQ_A0g6RMRYK4KtCU1ZLf0IaEFh8sjTQiR7eDyKNY9-FAzFzL4sBHqdHF3hv4rwO9pJvhdnw6HAsh0f3EWKSKEcxTi-JiKePUTFCLfS6KhYHSdXfSSCNIgf5kYqlhyB0"/>
+</div>
+</div>
+</header>
+<main class="max-w-screen-xl mx-auto px-container-margin mt-lg">
+<!-- Title & Stats -->
+<section class="mb-lg">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-xs">Your Shopping List</h2>
+<p class="text-on-surface-variant font-body-sm">Generated from 4 active recipes in your weekly planner.</p>
+<div class="mt-md flex flex-wrap gap-sm">
+<div class="bg-surface-container px-md py-xs rounded-full flex items-center gap-xs">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-label-md text-label-md text-on-surface">12 Items Left</span>
+</div>
+<button class="text-primary font-label-md text-label-md flex items-center gap-xs hover:underline decoration-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="auto_awesome">auto_awesome</span>
+          Sync with Pantry
+        </button>
+</div>
+</section>
+<!-- Quick Add Component -->
+<section class="mb-xl">
+<div class="bg-surface-container-low p-sm rounded-xl border border-outline-variant flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary" data-icon="add_shopping_cart">add_shopping_cart</span>
+<input class="bg-transparent border-none focus:ring-0 w-full font-body-md placeholder:text-on-surface-variant/50" placeholder="Add a custom item (e.g. Milk, Turmeric)..." type="text"/>
+<button class="saffron-gradient text-white px-lg py-xs rounded-lg font-label-md transition-transform active:scale-95">Add</button>
+</div>
+</section>
+<!-- Shopping List Categorized Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
+<!-- Vegetables Category -->
+<div class="bg-surface-container-lowest p-md rounded-xl shadow-[0_4px_12px_rgba(46,82,102,0.08)] border border-outline-variant/30">
+<div class="flex items-center justify-between mb-md">
+<h3 class="font-headline-md text-headline-md text-on-surface flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary" data-icon="nutrition">nutrition</span>
+            Vegetables
+          </h3>
+<span class="text-label-md bg-secondary/10 text-secondary px-sm py-0.5 rounded-full">5 Items</span>
+</div>
+<ul class="space-y-sm">
+<li class="flex items-center gap-md group">
+<input class="custom-checkbox hidden" id="veg1" type="checkbox"/>
+<label class="flex items-center gap-md cursor-pointer w-full group" for="veg1">
+<div class="w-6 h-6 rounded-md border-2 border-outline flex items-center justify-center transition-colors group-hover:border-primary">
+<span class="material-symbols-outlined text-primary text-[18px] hidden check-icon" data-icon="check" data-weight="fill">check</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-on-surface">Fresh Spinach (Palak)</span>
+<span class="text-body-sm text-on-surface-variant">2 Bunches • Paneer Saag</span>
+</div>
+</label>
+</li>
+<li class="flex items-center gap-md group">
+<input class="custom-checkbox hidden" id="veg2" type="checkbox"/>
+<label class="flex items-center gap-md cursor-pointer w-full" for="veg2">
+<div class="w-6 h-6 rounded-md border-2 border-outline flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-primary text-[18px] hidden check-icon" data-icon="check" data-weight="fill">check</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-on-surface">Red Onions</span>
+<span class="text-body-sm text-on-surface-variant">4 Medium • Various Recipes</span>
+</div>
+</label>
+</li>
+<li class="flex items-center gap-md group">
+<input class="custom-checkbox hidden" id="veg3" type="checkbox"/>
+<label class="flex items-center gap-md cursor-pointer w-full" for="veg3">
+<div class="w-6 h-6 rounded-md border-2 border-outline flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-primary text-[18px] hidden check-icon" data-icon="check" data-weight="fill">check</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-on-surface">Ginger Root</span>
+<span class="text-body-sm text-on-surface-variant">100g • Chai &amp; Curry</span>
+</div>
+</label>
+</li>
+</ul>
+</div>
+<!-- Spices & Pantry Category -->
+<div class="bg-surface-container-lowest p-md rounded-xl shadow-[0_4px_12px_rgba(46,82,102,0.08)] border border-outline-variant/30">
+<div class="flex items-center justify-between mb-md">
+<h3 class="font-headline-md text-headline-md text-on-surface flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary" data-icon="restaurant_menu">restaurant_menu</span>
+            Spices
+          </h3>
+<span class="text-label-md bg-primary/10 text-primary px-sm py-0.5 rounded-full">3 Items</span>
+</div>
+<ul class="space-y-sm">
+<li class="flex items-center gap-md group">
+<input class="custom-checkbox hidden" id="spice1" type="checkbox"/>
+<label class="flex items-center gap-md cursor-pointer w-full" for="spice1">
+<div class="w-6 h-6 rounded-md border-2 border-outline flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-primary text-[18px] hidden check-icon" data-icon="check" data-weight="fill">check</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-on-surface">Garam Masala</span>
+<span class="text-body-sm text-on-surface-variant">50g • Refill required</span>
+</div>
+</label>
+</li>
+<li class="flex items-center gap-md group">
+<input class="custom-checkbox hidden" id="spice2" type="checkbox"/>
+<label class="flex items-center gap-md cursor-pointer w-full" for="spice2">
+<div class="w-6 h-6 rounded-md border-2 border-outline flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-primary text-[18px] hidden check-icon" data-icon="check" data-weight="fill">check</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-on-surface">Green Cardamom</span>
+<span class="text-body-sm text-on-surface-variant">20g • For Desserts</span>
+</div>
+</label>
+</li>
+</ul>
+</div>
+<!-- Dairy & Chilled -->
+<div class="bg-surface-container-lowest p-md rounded-xl shadow-[0_4px_12px_rgba(46,82,102,0.08)] border border-outline-variant/30">
+<div class="flex items-center justify-between mb-md">
+<h3 class="font-headline-md text-headline-md text-on-surface flex items-center gap-sm">
+<span class="material-symbols-outlined text-tertiary" data-icon="egg_alt">egg_alt</span>
+            Dairy
+          </h3>
+<span class="text-label-md bg-tertiary/10 text-tertiary px-sm py-0.5 rounded-full">2 Items</span>
+</div>
+<ul class="space-y-sm">
+<li class="flex items-center gap-md group">
+<input class="custom-checkbox hidden" id="dairy1" type="checkbox"/>
+<label class="flex items-center gap-md cursor-pointer w-full" for="dairy1">
+<div class="w-6 h-6 rounded-md border-2 border-outline flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-primary text-[18px] hidden check-icon" data-icon="check" data-weight="fill">check</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-on-surface">Fresh Paneer</span>
+<span class="text-body-sm text-on-surface-variant">400g • Matar Paneer</span>
+</div>
+</label>
+</li>
+<li class="flex items-center gap-md group">
+<input class="custom-checkbox hidden" id="dairy2" type="checkbox"/>
+<label class="flex items-center gap-md cursor-pointer w-full" for="dairy2">
+<div class="w-6 h-6 rounded-md border-2 border-outline flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-primary text-[18px] hidden check-icon" data-icon="check" data-weight="fill">check</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-on-surface">Full Fat Curd</span>
+<span class="text-body-sm text-on-surface-variant">1kg • Raita &amp; Marination</span>
+</div>
+</label>
+</li>
+</ul>
+</div>
+<!-- Meat & Proteins (Asymmetric Layout Example) -->
+<div class="bg-surface-container-lowest p-md rounded-xl shadow-[0_4px_12px_rgba(46,82,102,0.08)] border border-outline-variant/30 lg:col-span-2">
+<div class="flex items-center justify-between mb-md">
+<h3 class="font-headline-md text-headline-md text-on-surface flex items-center gap-sm">
+<span class="material-symbols-outlined text-error" data-icon="kebab_dining">kebab_dining</span>
+            Proteins
+          </h3>
+<span class="text-label-md bg-error/10 text-error px-sm py-0.5 rounded-full">2 Items</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<ul class="space-y-sm">
+<li class="flex items-center gap-md group">
+<input class="custom-checkbox hidden" id="prot1" type="checkbox"/>
+<label class="flex items-center gap-md cursor-pointer w-full" for="prot1">
+<div class="w-6 h-6 rounded-md border-2 border-outline flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-primary text-[18px] hidden check-icon" data-icon="check" data-weight="fill">check</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-on-surface">Chicken Breast</span>
+<span class="text-body-sm text-on-surface-variant">500g • Butter Chicken</span>
+</div>
+</label>
+</li>
+</ul>
+<div class="bg-surface-container-high rounded-lg p-sm flex items-center gap-md border border-dashed border-outline/40">
+<span class="material-symbols-outlined text-primary-container" data-icon="info">info</span>
+<p class="text-body-sm text-on-surface-variant">Suggestion: You have <span class="font-bold text-secondary">Toor Dal</span> in your pantry, skipping from list.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Empty State / Promotion Section -->
+<div class="mt-xl text-center py-xl bg-surface-container-low rounded-2xl border border-outline-variant overflow-hidden relative">
+<div class="absolute top-0 right-0 p-lg opacity-10 pointer-events-none select-none">
+<span class="font-headline-xl text-headline-xl text-primary font-bold">स्वाद</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-sm">Plan Ahead</h3>
+<p class="text-body-md text-on-surface-variant max-w-md mx-auto px-md">Want to save more? Use the Recipe Planner to generate lists optimized for zero food waste.</p>
+<button class="mt-md outline outline-2 outline-primary text-primary px-xl py-sm rounded-full font-label-md hover:bg-primary/5 transition-colors">
+        Go to Planner
+      </button>
+</div>
+</main>
+<!-- FAB: Share List -->
+<button class="fixed bottom-24 right-container-margin w-14 h-14 rounded-full saffron-gradient text-white shadow-xl flex items-center justify-center transition-transform active:scale-90 z-50">
+<span class="material-symbols-outlined" data-icon="share" data-weight="fill">share</span>
+</button>
+<!-- Bottom Nav Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-xs py-sm pb-safe bg-surface-container/80 dark:bg-surface-container-highest/80 backdrop-blur-md shadow-lg rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-highest/50 dark:hover:bg-surface-variant/50 transition-all p-xs rounded-xl active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-highest/50 dark:hover:bg-surface-variant/50 transition-all p-xs rounded-xl active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+<span class="font-label-md text-label-md">Search</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim font-bold hover:bg-surface-container-highest/50 transition-all p-xs rounded-xl active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_basket" style="font-variation-settings: 'FILL' 1;">shopping_basket</span>
+<span class="font-label-md text-label-md">Pantry</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-highest/50 dark:hover:bg-surface-variant/50 transition-all p-xs rounded-xl active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="restaurant_menu">restaurant_menu</span>
+<span class="font-label-md text-label-md">Recipes</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-highest/50 dark:hover:bg-surface-variant/50 transition-all p-xs rounded-xl active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+<span class="font-label-md text-label-md">Planner</span>
+</a>
+</nav>
+<script>
+    // Micro-interaction for list items
+    document.querySelectorAll('.custom-checkbox').forEach(checkbox => {
+      checkbox.addEventListener('change', (e) => {
+        const item = e.target.closest('li');
+        if(e.target.checked) {
+          item.classList.add('opacity-50');
+          // Optional: sound or haptic feedback call would go here
+        } else {
+          item.classList.remove('opacity-50');
+        }
+      });
+    });
+
+    // Handle "Sync with Pantry" button animation
+    document.querySelector('[title="Sync with Pantry"]').addEventListener('click', function() {
+      this.querySelector('.material-symbols-outlined').classList.add('animate-spin');
+      setTimeout(() => {
+        this.querySelector('.material-symbols-outlined').classList.remove('animate-spin');
+        alert("Smart Sync Complete! Items found in your pantry have been filtered out.");
+      }, 1200);
+    });
+  </script>
+</body></html>

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Swaad - Smart Inventory</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&amp;family=Open+Sans:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-dim": "#e0dac9",
+                    "surface-bright": "#fff9ec",
+                    "primary-fixed": "#ffdcc2",
+                    "on-primary": "#ffffff",
+                    "on-surface": "#1e1c12",
+                    "tertiary-container": "#93b7ce",
+                    "on-tertiary-fixed": "#001e2c",
+                    "on-error": "#ffffff",
+                    "on-tertiary-container": "#24485c",
+                    "outline": "#887364",
+                    "on-error-container": "#93000a",
+                    "tertiary-fixed-dim": "#a7cbe3",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-on-surface": "#f7f0df",
+                    "on-primary-container": "#693800",
+                    "secondary": "#056e00",
+                    "background": "#fff9ec",
+                    "primary-container": "#ff9933",
+                    "on-tertiary-fixed-variant": "#264b5f",
+                    "on-primary-fixed-variant": "#6d3a00",
+                    "surface-container-highest": "#e9e2d2",
+                    "surface-container-high": "#eee8d7",
+                    "on-surface-variant": "#554336",
+                    "surface-tint": "#8f4e00",
+                    "on-secondary-fixed-variant": "#035300",
+                    "on-background": "#1e1c12",
+                    "secondary-fixed": "#8dfc75",
+                    "surface-container-low": "#faf3e2",
+                    "surface-container": "#f4eddd",
+                    "on-tertiary": "#ffffff",
+                    "inverse-surface": "#333025",
+                    "inverse-primary": "#ffb77a",
+                    "primary": "#8f4e00",
+                    "tertiary": "#3f6377",
+                    "secondary-container": "#8dfc75",
+                    "on-secondary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed": "#c4e7ff",
+                    "secondary-fixed-dim": "#72de5c",
+                    "on-secondary-fixed": "#012200",
+                    "error-container": "#ffdad6",
+                    "surface-variant": "#e9e2d2",
+                    "on-secondary-container": "#067500",
+                    "surface": "#fff9ec",
+                    "primary-fixed-dim": "#ffb77a",
+                    "on-primary-fixed": "#2e1500",
+                    "outline-variant": "#dbc2b0"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sm": "12px",
+                    "xs": "8px",
+                    "lg": "24px",
+                    "xl": "32px",
+                    "gutter": "16px",
+                    "container-margin": "20px",
+                    "base": "4px",
+                    "md": "16px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Be Vietnam Pro"],
+                    "body-sm": ["Open Sans"],
+                    "body-md": ["Open Sans"],
+                    "headline-lg": ["Be Vietnam Pro"],
+                    "body-lg": ["Open Sans"],
+                    "label-md": ["Open Sans"],
+                    "headline-lg-mobile": ["Be Vietnam Pro"],
+                    "headline-xl": ["Be Vietnam Pro"]
+            },
+            "fontSize": {
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "600"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .card-shadow {
+            box-shadow: 0 4px 12px rgba(46, 82, 102, 0.08);
+        }
+        .mandala-pattern {
+            background-image: radial-gradient(circle at 2px 2px, rgba(143, 78, 0, 0.05) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #056e00;
+        }
+        .toggle-checkbox:checked + .toggle-label div {
+            transform: translateX(100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen font-body-md mandala-pattern pb-32">
+<!-- Top AppBar -->
+<header class="bg-surface sticky top-0 z-40 w-full flex justify-between items-center px-container-margin py-sm">
+<div class="flex items-center gap-md">
+<button class="hover:opacity-80 transition-opacity active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-primary text-headline-lg-mobile">menu</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">Swaad</h1>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-variant overflow-hidden border border-outline-variant">
+<img class="w-full h-auto" data-alt="A warm, professional portrait of a friendly Indian home cook smiling, set against a soft-focus kitchen background with warm morning sunlight. The style is modern lifestyle photography with rich, natural colors and a high-key light mode aesthetic consistent with the Swaad design system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlPfn8Qky_0WAdSDadTtLxu4FCOmm7AoFzPJ6ClnbP8SfhsNTBy_B-WfuqWr4kjShB8b0WlaJTrxep61NBy38A9evS5L6-cuO9iRAC01qFj6hvnGduinRpllllDILIgmZw0yfhVDP7BS2BGUGVv8p96jQxHcymPFuNGk_QRU5ZIvjmiVsmOep6ubBvFba_8G4B-Un1ifzKfjaGhVx2lqqtbB3zCK2JAF6oKDlXzILzK49wRMQnWC-pBVoU8l5Ym1-uODl_ZnB-064L"/>
+</div>
+</header>
+<!-- Main Content -->
+<main class="px-container-margin pt-lg max-w-7xl mx-auto">
+<!-- Header Section -->
+<section class="mb-xl flex flex-col md:flex-row md:items-end md:justify-between gap-md">
+<div>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-xs">Smart Pantry</h2>
+<p class="font-body-md text-on-surface-variant">Manage your ingredients and reduce food waste.</p>
+</div>
+<button class="flex items-center justify-center gap-xs bg-primary-container text-on-primary font-label-md px-lg py-sm rounded-xl h-[48px] shadow-lg active:scale-95 transition-all w-full md:w-auto">
+<span class="material-symbols-outlined">qr_code_scanner</span>
+<span>Add via Scanner</span>
+</button>
+</section>
+<!-- Bento-style Grid Layout -->
+<div class="space-y-xl">
+<!-- Fresh Produce Section -->
+<section>
+<div class="flex items-center gap-sm mb-md">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">eco</span>
+<h3 class="font-headline-md text-headline-md">Fresh Produce</h3>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Item Card: Tomato -->
+<div class="bg-white rounded-xl p-md card-shadow flex flex-col gap-sm border border-transparent hover:border-primary-fixed transition-colors group">
+<div class="flex justify-between items-start">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">nutrition</span>
+</div>
+<label class="flex items-center cursor-pointer">
+<input checked="" class="toggle-checkbox hidden" type="checkbox"/>
+<div class="toggle-label w-10 h-5 bg-surface-variant rounded-full p-1 transition-colors duration-300">
+<div class="bg-white w-3 h-3 rounded-full shadow-sm transform transition-transform duration-300"></div>
+</div>
+</label>
+</div>
+<div>
+<p class="font-headline-md text-on-surface">Organic Tomatoes</p>
+<div class="flex items-center gap-xs mt-1">
+<span class="material-symbols-outlined text-[16px] text-error">calendar_today</span>
+<span class="font-body-sm text-error">Expires in 2 days</span>
+</div>
+</div>
+</div>
+<!-- Item Card: Spinach -->
+<div class="bg-white rounded-xl p-md card-shadow flex flex-col gap-sm border border-transparent hover:border-primary-fixed transition-colors group">
+<div class="flex justify-between items-start">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">park</span>
+</div>
+<label class="flex items-center cursor-pointer">
+<input checked="" class="toggle-checkbox hidden" type="checkbox"/>
+<div class="toggle-label w-10 h-5 bg-surface-variant rounded-full p-1 transition-colors duration-300">
+<div class="bg-white w-3 h-3 rounded-full shadow-sm transform transition-transform duration-300"></div>
+</div>
+</label>
+</div>
+<div>
+<p class="font-headline-md text-on-surface">Baby Spinach</p>
+<div class="flex items-center gap-xs mt-1">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">calendar_today</span>
+<span class="font-body-sm text-on-surface-variant">Expires in 5 days</span>
+</div>
+</div>
+</div>
+<!-- Item Card: Onions -->
+<div class="bg-white rounded-xl p-md card-shadow flex flex-col gap-sm border border-transparent hover:border-primary-fixed transition-colors group">
+<div class="flex justify-between items-start">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">egg</span>
+</div>
+<label class="flex items-center cursor-pointer">
+<input checked="" class="toggle-checkbox hidden" type="checkbox"/>
+<div class="toggle-label w-10 h-5 bg-surface-variant rounded-full p-1 transition-colors duration-300">
+<div class="bg-white w-3 h-3 rounded-full shadow-sm transform transition-transform duration-300"></div>
+</div>
+</label>
+</div>
+<div>
+<p class="font-headline-md text-on-surface">Red Onions</p>
+<div class="flex items-center gap-xs mt-1">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">calendar_today</span>
+<span class="font-body-sm text-on-surface-variant">Expires in 12 days</span>
+</div>
+</div>
+</div>
+<!-- Item Card: Ginger -->
+<div class="bg-white rounded-xl p-md card-shadow flex flex-col gap-sm border border-transparent hover:border-primary-fixed transition-colors group opacity-60">
+<div class="flex justify-between items-start">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">spa</span>
+</div>
+<label class="flex items-center cursor-pointer">
+<input class="toggle-checkbox hidden" type="checkbox"/>
+<div class="toggle-label w-10 h-5 bg-surface-variant rounded-full p-1 transition-colors duration-300">
+<div class="bg-white w-3 h-3 rounded-full shadow-sm transform transition-transform duration-300"></div>
+</div>
+</label>
+</div>
+<div>
+<p class="font-headline-md text-on-surface">Fresh Ginger</p>
+<div class="flex items-center gap-xs mt-1">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">close</span>
+<span class="font-body-sm text-on-surface-variant">Out of Stock</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Spices Section (Horizontal Scroll on Mobile) -->
+<section>
+<div class="flex items-center gap-sm mb-md">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">grain</span>
+<h3 class="font-headline-md text-headline-md">Essential Spices</h3>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-gutter">
+<!-- Spices use a tighter layout -->
+<div class="bg-white rounded-xl p-sm card-shadow border border-transparent text-center hover:bg-surface-container-low transition-all cursor-pointer">
+<div class="w-full aspect-square bg-primary-fixed/30 rounded-lg flex items-center justify-center mb-xs">
+<span class="material-symbols-outlined text-primary">scatter_plot</span>
+</div>
+<p class="font-label-md text-on-surface truncate">Turmeric</p>
+<p class="font-body-sm text-secondary">Full</p>
+</div>
+<div class="bg-white rounded-xl p-sm card-shadow border border-transparent text-center hover:bg-surface-container-low transition-all cursor-pointer">
+<div class="w-full aspect-square bg-primary-fixed/30 rounded-lg flex items-center justify-center mb-xs">
+<span class="material-symbols-outlined text-primary">grain</span>
+</div>
+<p class="font-label-md text-on-surface truncate">Cumin</p>
+<p class="font-body-sm text-on-surface-variant">Medium</p>
+</div>
+<div class="bg-white rounded-xl p-sm card-shadow border border-transparent text-center hover:bg-surface-container-low transition-all cursor-pointer">
+<div class="w-full aspect-square bg-primary-fixed/30 rounded-lg flex items-center justify-center mb-xs">
+<span class="material-symbols-outlined text-primary">emergency</span>
+</div>
+<p class="font-label-md text-on-surface truncate">Chili Powder</p>
+<p class="font-body-sm text-on-surface-variant">Medium</p>
+</div>
+<div class="bg-white rounded-xl p-sm card-shadow border border-transparent text-center hover:bg-surface-container-low transition-all cursor-pointer border-error/20">
+<div class="w-full aspect-square bg-error-container/20 rounded-lg flex items-center justify-center mb-xs">
+<span class="material-symbols-outlined text-error">priority_high</span>
+</div>
+<p class="font-label-md text-on-surface truncate">Garam Masala</p>
+<p class="font-body-sm text-error">Low</p>
+</div>
+</div>
+</section>
+<!-- Pantry Staples (Large Grid Items) -->
+<section>
+<div class="flex items-center gap-sm mb-md">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<h3 class="font-headline-md text-headline-md">Pantry Staples</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Basmati Rice Card -->
+<div class="bg-white rounded-xl card-shadow overflow-hidden flex flex-col sm:flex-row group border border-transparent hover:border-tertiary transition-all">
+<div class="w-full sm:w-1/3 h-40 sm:h-auto overflow-hidden">
+<img class="w-full h-full object-cover transition-transform group-hover:scale-105 duration-500" data-alt="A high-quality close-up shot of long-grain Basmati rice in a rustic burlap bag. The lighting is soft and golden, emphasizing the texture of the grains. The background features a clean, warm cream surface consistent with the Swaad color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8NnmK-pyPW1vyc_9r4cxBGofr-gQRPhOCFAPOulQVxOeAjnhvYaTY4EgJDExbGONxPrgAv7rgXWyxYrckzdNSB4lVx4EmpVGxqeRO7XYG4ggHttCVvGajAa9yZWn3pttLuiKl0wfeZHG4QnrWvlyCQAIs3T-hSyEiWdInuQW0F0UjJMBg2wAPon7Cf4d4WnEvUt3tP5UMAt5UmUnfM0DlYpn6c2YqjZj4iOgYNcqvnrCZ7uqdjHvUFTtn9kJosu1ktqm7w3RvRiN5"/>
+</div>
+<div class="p-md flex-1 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-xs">
+<h4 class="font-headline-md text-on-surface">Basmati Rice</h4>
+<span class="bg-secondary-container/30 text-on-secondary-container text-[12px] font-bold px-sm py-1 rounded-full uppercase tracking-wider">In Stock</span>
+</div>
+<p class="font-body-sm text-on-surface-variant line-clamp-2">Premium aged long-grain rice. 5kg bag, approximately 80% remaining.</p>
+</div>
+<div class="mt-md flex items-center justify-between">
+<div class="flex items-center gap-xs text-tertiary font-label-md">
+<span class="material-symbols-outlined text-[18px]">scale</span>
+<span>4.2 kg</span>
+</div>
+<button class="text-primary font-label-md hover:underline">Edit Quantity</button>
+</div>
+</div>
+</div>
+<!-- Toor Dal Card -->
+<div class="bg-white rounded-xl card-shadow overflow-hidden flex flex-col sm:flex-row group border border-transparent hover:border-tertiary transition-all">
+<div class="w-full sm:w-1/3 h-40 sm:h-auto overflow-hidden">
+<img class="w-full h-full object-cover transition-transform group-hover:scale-105 duration-500" data-alt="A macro photograph of vibrant yellow Split Pigeon Peas (Toor Dal) inside a glass jar. The image is bright and airy with a modern corporate feel. The lighting is diffused, highlighting the clean, vibrant color of the lentils. Part of the Swaad culinary collection." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCw1WJUNmPi1mQJ2HXuWFbxPzNcMOMli_qn8fKeTB8MWRtRpYdqFNRJwR_44VVyoufBSD3_-7z8YRjDSWSDwIxdOdpTXdCXvuCrym04u59EWqZyd_sjX_vJncqVS2j7sUOZEiukS4UJ_C4TgJOfTepnkvlHZX2CCZYWEqOhChAB6ZBUowa7zat9kyzdlOuIBuBIBnnOMJSSw3QmwmV5ey15_OaegEC_pUuO8NVoeOb07CxfgVZY8KUVMTe4f75TOxcv_Swk5RVy5OeQ"/>
+</div>
+<div class="p-md flex-1 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-xs">
+<h4 class="font-headline-md text-on-surface">Toor Dal</h4>
+<span class="bg-tertiary-fixed text-on-tertiary-fixed-variant text-[12px] font-bold px-sm py-1 rounded-full uppercase tracking-wider">Running Low</span>
+</div>
+<p class="font-body-sm text-on-surface-variant line-clamp-2">Split pigeon peas. Best for everyday dal Tadka. Approximately 200g left.</p>
+</div>
+<div class="mt-md flex items-center justify-between">
+<div class="flex items-center gap-xs text-tertiary font-label-md">
+<span class="material-symbols-outlined text-[18px]">scale</span>
+<span>0.2 kg</span>
+</div>
+<button class="bg-primary text-on-primary text-[12px] font-bold px-md py-1 rounded-lg">Add to List</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-xs py-sm pb-safe bg-surface-container/80 dark:bg-surface-container-highest/80 backdrop-blur-md shadow-lg rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-highest/50 dark:hover:bg-surface-variant/50 transition-colors rounded-xl px-md py-1 active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-highest/50 dark:hover:bg-surface-variant/50 transition-colors rounded-xl px-md py-1 active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">search</span>
+<span class="font-label-md text-label-md">Search</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim font-bold transition-colors rounded-xl px-md py-1 active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">shopping_basket</span>
+<span class="font-label-md text-label-md">Pantry</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-highest/50 dark:hover:bg-surface-variant/50 transition-colors rounded-xl px-md py-1 active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">restaurant_menu</span>
+<span class="font-label-md text-label-md">Recipes</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-highest/50 dark:hover:bg-surface-variant/50 transition-colors rounded-xl px-md py-1 active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="font-label-md text-label-md">Planner</span>
+</a>
+</nav>
+<!-- FAB for quick add -->
+<button class="fixed right-container-margin bottom-28 w-14 h-14 bg-primary text-on-primary rounded-full shadow-2xl flex items-center justify-center active:scale-95 transition-transform z-40 md:hidden">
+<span class="material-symbols-outlined text-[32px]">add</span>
+</button>
+<script>
+        // Micro-interaction for toggle switches
+        document.querySelectorAll('.toggle-checkbox').forEach(checkbox => {
+            checkbox.addEventListener('change', (e) => {
+                const card = e.target.closest('.group');
+                if (e.target.checked) {
+                    card.style.opacity = '1';
+                } else {
+                    card.style.opacity = '0.6';
+                }
+            });
+        });
+    </script>
+</body></html>

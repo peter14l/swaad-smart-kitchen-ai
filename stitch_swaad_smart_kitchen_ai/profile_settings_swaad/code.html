@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Swaad - Profile &amp; Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&amp;family=Open+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#e0dac9",
+                        "surface-bright": "#fff9ec",
+                        "primary-fixed": "#ffdcc2",
+                        "on-primary": "#ffffff",
+                        "on-surface": "#1e1c12",
+                        "tertiary-container": "#93b7ce",
+                        "on-tertiary-fixed": "#001e2c",
+                        "on-error": "#ffffff",
+                        "on-tertiary-container": "#24485c",
+                        "outline": "#887364",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed-dim": "#a7cbe3",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-on-surface": "#f7f0df",
+                        "on-primary-container": "#693800",
+                        "secondary": "#056e00",
+                        "background": "#fff9ec",
+                        "primary-container": "#ff9933",
+                        "on-tertiary-fixed-variant": "#264b5f",
+                        "on-primary-fixed-variant": "#6d3a00",
+                        "surface-container-highest": "#e9e2d2",
+                        "surface-container-high": "#eee8d7",
+                        "on-surface-variant": "#554336",
+                        "surface-tint": "#8f4e00",
+                        "on-secondary-fixed-variant": "#035300",
+                        "on-background": "#1e1c12",
+                        "secondary-fixed": "#8dfc75",
+                        "surface-container-low": "#faf3e2",
+                        "surface-container": "#f4eddd",
+                        "on-tertiary": "#ffffff",
+                        "inverse-surface": "#333025",
+                        "inverse-primary": "#ffb77a",
+                        "primary": "#8f4e00",
+                        "tertiary": "#3f6377",
+                        "secondary-container": "#8dfc75",
+                        "on-secondary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed": "#c4e7ff",
+                        "secondary-fixed-dim": "#72de5c",
+                        "on-secondary-fixed": "#012200",
+                        "error-container": "#ffdad6",
+                        "surface-variant": "#e9e2d2",
+                        "on-secondary-container": "#067500",
+                        "surface": "#fff9ec",
+                        "primary-fixed-dim": "#ffb77a",
+                        "on-primary-fixed": "#2e1500",
+                        "outline-variant": "#dbc2b0"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "12px",
+                        "xs": "8px",
+                        "lg": "24px",
+                        "xl": "32px",
+                        "gutter": "16px",
+                        "container-margin": "20px",
+                        "base": "4px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Be Vietnam Pro"],
+                        "body-sm": ["Open Sans"],
+                        "body-md": ["Open Sans"],
+                        "headline-lg": ["Be Vietnam Pro"],
+                        "body-lg": ["Open Sans"],
+                        "label-md": ["Open Sans"],
+                        "headline-lg-mobile": ["Be Vietnam Pro"],
+                        "headline-xl": ["Be Vietnam Pro"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-pill {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        /* Custom scrollbar for a cleaner look */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #dbc2b0;
+            border-radius: 10px;
+        }
+        .mandala-bg {
+            background-image: radial-gradient(#8f4e0010 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen mandala-bg font-body-md overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface-dim w-full top-0 sticky z-40 flex justify-between items-center px-container-margin py-sm w-full">
+<div class="flex items-center gap-md">
+<button class="hover:opacity-80 transition-opacity active:scale-95 transition-transform text-primary dark:text-primary-fixed-dim">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary dark:text-primary-fixed-dim">Swaad</h1>
+</div>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container">
+<img class="w-full h-full object-cover" data-alt="A warm, professional portrait of a smiling Indian woman in her late 20s, captured in soft, natural morning light. She has a friendly expression, wearing a stylish contemporary mustard yellow kurta. The background is a softly blurred, modern minimalist kitchen with warm wood accents, maintaining the Swaad brand's rich but clean aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC__ZoTEd3IoqbbbhrkmdRVC17lTHjSrbHky3V-zPoXbm2A84jtyOOKCOVi715Y3bqzP3izY5gt-9sxRLLSUaqF69pFooM3nqBxs7PZpG8xWZsBNztLrnZAkUmIDIn4K6RBEDNpR-fxqQXmB5KCn-ZotlNtwQyO2HwdNa0aILEGI2R-bL3x-dbNJErR2PpBSaKPS0BYMNEAiDfmUYs7LQsgBZSGWZfvwCGXaFqZdVvcZJacyKnlqWrooNCTvbQWhW5mFldQ_--FMKoV"/>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="max-w-2xl mx-auto px-container-margin pt-lg pb-32">
+<!-- Profile Hero Section -->
+<section class="mb-xl text-center md:text-left flex flex-col md:flex-row items-center gap-lg bg-surface-container-low p-lg rounded-xl shadow-sm border border-surface-variant/50">
+<div class="relative">
+<div class="w-24 h-24 md:w-32 md:h-32 rounded-full border-4 border-primary-container p-1 shadow-lg">
+<div class="w-full h-full rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Close-up headshot of a user with a gentle smile, positioned against a light cream textured background that matches the Swaad app's visual identity. The lighting is bright and high-key, emphasizing a feeling of health and vitality. The style is clean, corporate photography with high-end digital retouching." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjb-Nb94t2rRA3_MhWiqpyxxrFX0-VegmKVDFPn6v9doIZ8a_v-B5GACEDPWIYbkByR6OFJk-zAUyvfEWBRzLQQGy_Sb6-KHB69rd_eSv_oxQ0tdovXvn2KBk07gjRoJekmr-RSpOw6XK4W7mfqPPdYBnrBBIpnf5nxdlvS1FP6nbeU8novjLOv4FhNSLU-ChwNle6u9ZnheDHMGpKbHDsZaa96yaTUB1SHScGJKSiHBzFujahgTCUa_zq67n6elL6XOD94hEK4avQ"/>
+</div>
+</div>
+<button class="absolute bottom-0 right-0 bg-primary text-white p-2 rounded-full shadow-md hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+</div>
+<div class="flex-1">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-xs">Namaste, Foodie</h2>
+<p class="text-on-surface-variant font-body-md mb-sm">Hindi / English</p>
+<div class="flex flex-wrap gap-xs justify-center md:justify-start">
+<span class="bg-secondary-container text-on-secondary-container px-sm py-base rounded-full text-label-md font-label-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+                        Verified Gourmet
+                    </span>
+<span class="bg-primary-fixed text-on-primary-fixed-variant px-sm py-base rounded-full text-label-md font-label-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+                        Pro Member
+                    </span>
+</div>
+</div>
+</section>
+<!-- Dietary Preferences -->
+<section class="mb-lg">
+<div class="flex items-center justify-between mb-md">
+<h3 class="font-headline-md text-headline-md text-primary flex items-center gap-sm">
+<span class="material-symbols-outlined">settings_heart</span>
+                    Dietary Preferences
+                </h3>
+<button class="text-primary font-label-md hover:underline">Edit All</button>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-sm">
+<button class="flex flex-col items-center justify-center p-md bg-secondary-container text-on-secondary-container rounded-xl border-2 border-secondary hover:opacity-90 transition-all active:scale-95">
+<span class="material-symbols-outlined mb-xs text-[32px]">eco</span>
+<span class="font-label-md">Vegetarian</span>
+</button>
+<button class="flex flex-col items-center justify-center p-md bg-surface-container-high text-on-surface-variant rounded-xl border border-outline-variant hover:bg-surface-variant transition-all active:scale-95">
+<span class="material-symbols-outlined mb-xs text-[32px]">egg_alt</span>
+<span class="font-label-md">Eggetarian</span>
+</button>
+<button class="flex flex-col items-center justify-center p-md bg-surface-container-high text-on-surface-variant rounded-xl border border-outline-variant hover:bg-surface-variant transition-all active:scale-95">
+<span class="material-symbols-outlined mb-xs text-[32px]">nutrition</span>
+<span class="font-label-md">Vegan</span>
+</button>
+<button class="flex flex-col items-center justify-center p-md bg-surface-container-high text-on-surface-variant rounded-xl border border-outline-variant hover:bg-surface-variant transition-all active:scale-95">
+<span class="material-symbols-outlined mb-xs text-[32px]">flatware</span>
+<span class="font-label-md">No Garlic</span>
+</button>
+</div>
+</section>
+<!-- Settings List -->
+<section class="space-y-sm">
+<h3 class="font-headline-md text-headline-md text-primary px-base mb-md flex items-center gap-sm">
+<span class="material-symbols-outlined">settings</span>
+                App Settings
+            </h3>
+<!-- Language Settings -->
+<div class="bg-surface-container-low rounded-xl border border-outline-variant/30 overflow-hidden group">
+<button class="w-full flex items-center justify-between p-md hover:bg-surface-variant/40 transition-colors">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-tertiary-container/20 text-tertiary flex items-center justify-center">
+<span class="material-symbols-outlined">language</span>
+</div>
+<div class="text-left">
+<p class="font-headline-md text-[16px] text-on-surface">Language Settings</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Primary: Hindi, Secondary: English</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:translate-x-1 transition-transform">chevron_right</span>
+</button>
+</div>
+<!-- Notifications -->
+<div class="bg-surface-container-low rounded-xl border border-outline-variant/30 overflow-hidden group">
+<button class="w-full flex items-center justify-between p-md hover:bg-surface-variant/40 transition-colors">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-primary-container/20 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">notifications</span>
+</div>
+<div class="text-left">
+<p class="font-headline-md text-[16px] text-on-surface">Notifications</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Meal reminders, new recipes, alerts</p>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<div class="w-10 h-6 bg-secondary rounded-full relative p-1 cursor-pointer">
+<div class="w-4 h-4 bg-white rounded-full translate-x-4"></div>
+</div>
+</div>
+</button>
+</div>
+<!-- Saved Recipes -->
+<div class="bg-surface-container-low rounded-xl border border-outline-variant/30 overflow-hidden group">
+<button class="w-full flex items-center justify-between p-md hover:bg-surface-variant/40 transition-colors">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-secondary-container/20 text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">bookmark</span>
+</div>
+<div class="text-left">
+<p class="font-headline-md text-[16px] text-on-surface">Saved Recipes</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">42 items in your collection</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:translate-x-1 transition-transform">chevron_right</span>
+</button>
+</div>
+<!-- Help & Support -->
+<div class="bg-surface-container-low rounded-xl border border-outline-variant/30 overflow-hidden group">
+<button class="w-full flex items-center justify-between p-md hover:bg-surface-variant/40 transition-colors">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-on-surface-variant/10 text-on-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined">help</span>
+</div>
+<div class="text-left">
+<p class="font-headline-md text-[16px] text-on-surface">Help &amp; Support</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">FAQs, chat with us, feedback</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:translate-x-1 transition-transform">chevron_right</span>
+</button>
+</div>
+</section>
+<!-- Logout -->
+<button class="w-full mt-xl py-md text-error font-headline-md border-2 border-error/20 rounded-xl hover:bg-error/5 active:scale-95 transition-all">
+            Log Out
+        </button>
+</main>
+<!-- NavigationDrawer Overlay (Hidden by default) -->
+<div class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 opacity-0 pointer-events-none transition-opacity duration-300" id="drawer-overlay">
+<div class="bg-surface dark:bg-surface-dim h-full w-80 rounded-r-xl shadow-xl flex flex-col p-md -translate-x-full transition-transform duration-300" id="drawer-content">
+<div class="flex items-center gap-md mb-lg p-sm">
+<div class="w-12 h-12 rounded-full overflow-hidden border-2 border-primary-container">
+<img class="w-full h-full object-cover" data-alt="A small circular avatar placeholder for the drawer menu. It should show the same professional Indian woman from the header to maintain visual consistency." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHNM-y1cRK4hlRASumymwJD74WUG0NWWWhBEbE9NDERGCI6OLpGFPePgW2aNajSp3UhFl7Jp0TLHWaq7ubyzFxTk0Nn1K4XFMVK5VQVFFV7dhsyhtB5mQozXr-qVnnJNQphj7szoEsX6u5-14TBQ_n02Db_27YJ8nC50AOwwkhFIEgyYamzug57WpFPs5Ol9CNWCz8m1v1I_DROba6GWEHxFYRLU1_fwHs7ZcrqxA8auLq_PsRqxNNz5T0cMap7OOupgmCTVgoNnf2"/>
+</div>
+<div>
+<h4 class="font-headline-md text-headline-md text-primary">Namaste, Foodie</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Hindi / English</p>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-xs">
+<a class="flex items-center gap-md p-md hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors duration-200 text-on-surface-variant font-body-md" href="#">
+<span class="material-symbols-outlined">language</span> Language Settings
+                </a>
+<a class="flex items-center gap-md p-md hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors duration-200 text-on-surface-variant font-body-md" href="#">
+<span class="material-symbols-outlined">bookmark</span> Saved Recipes
+                </a>
+<a class="flex items-center gap-md p-md bg-secondary-container text-on-secondary-container rounded-full transition-colors duration-200 font-body-md" href="#">
+<span class="material-symbols-outlined">settings_heart</span> Dietary Preferences
+                </a>
+<a class="flex items-center gap-md p-md hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors duration-200 text-on-surface-variant font-body-md" href="#">
+<span class="material-symbols-outlined">help</span> Help &amp; Support
+                </a>
+</nav>
+</div>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-xs py-sm pb-safe bg-surface-container/80 dark:bg-surface-container-highest/80 backdrop-blur-md rounded-t-xl shadow-lg">
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-highest/50 dark:hover:bg-surface-variant/50 active:scale-90 transition-transform duration-200 p-xs flex-1">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-highest/50 dark:hover:bg-surface-variant/50 active:scale-90 transition-transform duration-200 p-xs flex-1">
+<span class="material-symbols-outlined">search</span>
+<span class="font-label-md text-label-md">Search</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-highest/50 dark:hover:bg-surface-variant/50 active:scale-90 transition-transform duration-200 p-xs flex-1">
+<span class="material-symbols-outlined">shopping_basket</span>
+<span class="font-label-md text-label-md">Pantry</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-highest/50 dark:hover:bg-surface-variant/50 active:scale-90 transition-transform duration-200 p-xs flex-1">
+<span class="material-symbols-outlined">restaurant_menu</span>
+<span class="font-label-md text-label-md">Recipes</span>
+</button>
+<button class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim font-bold active:scale-90 transition-transform duration-200 p-xs flex-1">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label-md text-label-md">Planner</span>
+</button>
+</nav>
+<script>
+        // Drawer Logic
+        const menuBtn = document.querySelector('header button');
+        const overlay = document.getElementById('drawer-overlay');
+        const content = document.getElementById('drawer-content');
+
+        menuBtn.addEventListener('click', () => {
+            overlay.classList.remove('opacity-0', 'pointer-events-none');
+            content.classList.remove('-translate-x-full');
+        });
+
+        overlay.addEventListener('click', (e) => {
+            if (e.target === overlay) {
+                overlay.classList.add('opacity-0', 'pointer-events-none');
+                content.classList.add('-translate-x-full');
+            }
+        });
+
+        // Simple Toggles
+        const toggleBtn = document.querySelector('.bg-secondary.rounded-full');
+        toggleBtn?.addEventListener('click', () => {
+            const dot = toggleBtn.querySelector('div');
+            if (dot.classList.contains('translate-x-4')) {
+                dot.classList.remove('translate-x-4');
+                toggleBtn.classList.replace('bg-secondary', 'bg-outline-variant');
+            } else {
+                dot.classList.add('translate-x-4');
+                toggleBtn.classList.replace('bg-outline-variant', 'bg-secondary');
+            }
+        });
+    </script>
+</body></html>

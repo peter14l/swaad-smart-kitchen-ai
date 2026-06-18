@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Swaad - Ingredient Scanner</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Open+Sans:wght@400;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@100..900&family=Open+Sans:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        .scanner-frame {
+            border: 2px solid rgba(255, 183, 122, 0.5);
+            box-shadow: 0 0 0 4000px rgba(0, 0, 0, 0.4);
+        }
+
+        .scanning-line {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #ff9933, transparent);
+            animation: scan 3s ease-in-out infinite;
+        }
+
+        @keyframes scan {
+            0%, 100% { top: 0%; opacity: 0; }
+            10%, 90% { opacity: 1; }
+            50% { top: 100%; }
+        }
+
+        .pulsing-dot {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.5; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .bottom-sheet {
+            transition: transform 0.5s cubic-bezier(0.32, 0.72, 0, 1);
+        }
+
+        .mandala-bg {
+            background-image: radial-gradient(circle at 2px 2px, rgba(143, 78, 0, 0.05) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#f4eddd",
+                        "surface-container-highest": "#e9e2d2",
+                        "on-primary-container": "#693800",
+                        "surface": "#fff9ec",
+                        "on-primary-fixed-variant": "#6d3a00",
+                        "secondary": "#056e00",
+                        "on-tertiary-fixed": "#001e2c",
+                        "primary-fixed-dim": "#ffb77a",
+                        "on-tertiary": "#ffffff",
+                        "outline": "#887364",
+                        "on-secondary-fixed-variant": "#035300",
+                        "on-background": "#1e1c12",
+                        "tertiary-container": "#93b7ce",
+                        "tertiary-fixed": "#c4e7ff",
+                        "surface-dim": "#e0dac9",
+                        "on-error": "#ffffff",
+                        "on-tertiary-container": "#24485c",
+                        "surface-container-high": "#eee8d7",
+                        "tertiary": "#3f6377",
+                        "inverse-primary": "#ffb77a",
+                        "surface-container-low": "#faf3e2",
+                        "tertiary-fixed-dim": "#a7cbe3",
+                        "on-secondary": "#ffffff",
+                        "on-surface-variant": "#554336",
+                        "surface-bright": "#fff9ec",
+                        "surface-tint": "#8f4e00",
+                        "primary-fixed": "#ffdcc2",
+                        "on-error-container": "#93000a",
+                        "error-container": "#ffdad6",
+                        "surface-variant": "#e9e2d2",
+                        "outline-variant": "#dbc2b0",
+                        "on-secondary-fixed": "#012200",
+                        "secondary-fixed-dim": "#72de5c",
+                        "on-tertiary-fixed-variant": "#264b5f",
+                        "on-secondary-container": "#067500",
+                        "on-primary-fixed": "#2e1500",
+                        "background": "#fff9ec",
+                        "secondary-container": "#8dfc75",
+                        "on-surface": "#1e1c12",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#ff9933",
+                        "inverse-surface": "#333025",
+                        "secondary-fixed": "#8dfc75",
+                        "primary": "#8f4e00",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-on-surface": "#f7f0df",
+                        "error": "#ba1a1a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "32px",
+                        "lg": "24px",
+                        "md": "16px",
+                        "gutter": "16px",
+                        "container-margin": "20px",
+                        "base": "4px",
+                        "xs": "8px",
+                        "sm": "12px"
+                    },
+                    "fontFamily": {
+                        "headline-xl": ["Be Vietnam Pro"],
+                        "body-sm": ["Open Sans"],
+                        "label-md": ["Open Sans"],
+                        "headline-md": ["Be Vietnam Pro"],
+                        "body-md": ["Open Sans"],
+                        "body-lg": ["Open Sans"],
+                        "headline-lg-mobile": ["Be Vietnam Pro"],
+                        "headline-lg": ["Be Vietnam Pro"]
+                    },
+                    "fontSize": {
+                        "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col overflow-hidden font-body-md text-body-md">
+<!-- Top App Bar -->
+<header class="fixed top-0 z-50 w-full flex justify-between items-center px-container-margin py-sm bg-transparent">
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-surface/20 backdrop-blur-md active:scale-95 transition-transform" onclick="window.history.back()">
+<span class="material-symbols-outlined text-white">close</span>
+</button>
+<div class="px-md py-xs rounded-full bg-surface/20 backdrop-blur-md">
+<span class="font-headline-md text-headline-md text-white">Ingredient Scanner</span>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-surface/20 backdrop-blur-md active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-white">flash_on</span>
+</button>
+</header>
+<!-- Camera Canvas / Background -->
+<main class="relative flex-1 w-full h-screen bg-black overflow-hidden">
+<div class="absolute inset-0 w-full h-full">
+<div class="w-full h-full bg-cover bg-center opacity-80" data-alt="A top-down realistic close-up photo of fresh Indian kitchen ingredients on a wooden surface, including a piece of gnarled ginger, several bright green Thai chillies, and a few ripe red tomatoes. The lighting is bright and natural, casting soft shadows. The scene is slightly blurred as if viewed through a camera lens focusing on the center." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCoeRdUx5PAmOlGBOaU20gC6nEU-cT1oGQbg_KLEb-OcM-gSe6-x6cNn--bMFFKWBsVKcfPGpsm_jN5H3ctwoKmFauCmlquvJ-8_s0IUDKHsRLo9TOj2kJ4y5iN8oI4ilRLT5rQmZ0V-w0arIgI4-vPAVaserMcOqkM-pFQU62K5t8mc3kUXsfy96B6Eyc2TvYgo-8euN7D6qBPvBU-5tCzdXoEO9QbVpLmvIDrHzqXW1q5neZr5sDlyn7LfGVQNpWexD1BZGSibYjY')">
+</div>
+</div>
+<!-- Scanner UI Overlays -->
+<div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+<!-- Central Scanning Frame -->
+<div class="relative w-64 h-64 md:w-80 md:h-80 rounded-3xl scanner-frame">
+<!-- Corner Borders -->
+<div class="absolute top-0 left-0 w-8 h-8 border-t-4 border-l-4 border-primary-container rounded-tl-3xl"></div>
+<div class="absolute top-0 right-0 w-8 h-8 border-t-4 border-r-4 border-primary-container rounded-tr-3xl"></div>
+<div class="absolute bottom-0 left-0 w-8 h-8 border-b-4 border-l-4 border-primary-container rounded-bl-3xl"></div>
+<div class="absolute bottom-0 right-0 w-8 h-8 border-b-4 border-r-4 border-primary-container rounded-br-3xl"></div>
+<!-- Scanning Animation Line -->
+<div class="absolute w-full scanning-line"></div>
+</div>
+<!-- Detected Markers over ingredients -->
+<!-- Marker for Ginger -->
+<div class="absolute top-1/3 left-1/4 flex flex-col items-center">
+<div class="w-4 h-4 rounded-full bg-primary-container pulsing-dot"></div>
+<div class="mt-xs px-sm py-1 bg-surface/90 backdrop-blur-sm rounded-full shadow-lg">
+<span class="font-label-md text-label-md text-primary">Ginger</span>
+</div>
+</div>
+<!-- Marker for Green Chillies -->
+<div class="absolute bottom-1/3 right-1/4 flex flex-col items-center">
+<div class="w-4 h-4 rounded-full bg-primary-container pulsing-dot" style="animation-delay: 0.5s;"></div>
+<div class="mt-xs px-sm py-1 bg-surface/90 backdrop-blur-sm rounded-full shadow-lg">
+<span class="font-label-md text-label-md text-primary">Green Chillies</span>
+</div>
+</div>
+</div>
+<!-- Capturing Progress -->
+<div class="absolute bottom-40 w-full flex flex-col items-center gap-sm">
+<p class="text-white font-label-md text-label-md bg-black/40 px-lg py-xs rounded-full backdrop-blur-sm">Scanning for fresh flavors...</p>
+</div>
+</main>
+<!-- Bottom Sheet -->
+<div class="fixed bottom-0 left-0 right-0 z-50 bg-surface rounded-t-[32px] shadow-[0_-8px_24px_rgba(0,0,0,0.1)] bottom-sheet translate-y-0 mandala-bg" id="resultsSheet">
+<!-- Handle -->
+<div class="flex justify-center pt-md pb-xs">
+<div class="w-12 h-1.5 rounded-full bg-outline-variant"></div>
+</div>
+<div class="px-container-margin pb-xl pt-sm max-h-[707px] overflow-y-auto">
+<!-- Header Section -->
+<div class="flex items-center justify-between mb-lg">
+<div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Detected Ingredients</h2>
+<p class="text-on-surface-variant font-body-sm text-body-sm">Detected: Ginger, Green Chillies</p>
+</div>
+<div class="flex gap-xs">
+<span class="px-sm py-1 bg-primary-container/20 text-on-primary-container rounded-full font-label-md text-label-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">check_circle</span> 2 Items
+                    </span>
+</div>
+</div>
+<!-- Horizontal Scroll of Ingredients -->
+<div class="flex gap-md mb-xl overflow-x-auto pb-xs scrollbar-hide">
+<div class="flex-shrink-0 flex items-center gap-sm p-sm bg-surface-container rounded-xl border border-outline-variant/30">
+<div class="w-10 h-10 rounded-lg overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A close up detailed studio shot of a piece of organic fresh ginger root with earthy textures." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDy6P1c30xzSxzaE5ntAZ1lAVGGkZxVeH5RhtPcOr4hsuiLQUToN3ANOoD2Hek-IkTXnxcNBQzEjeZjMtNZ2x95xg4NNA4_lkVH-njpdDcmXcg3YRrpRIZpIjgdMtz7O3c8PAqMRIFA0i6MM0g8BbYS1Qid6RENnYqMu1NwoOTAU_JewEHdina7xDh6sVb1rQMuv7deP6k7gJ0UCxTtjzK87TdaFAXg0wnga9EgXHHlK8TNcv4rObUYNiPbuSaRU0dM3Kir073aevnS"/>
+</div>
+<span class="font-label-md text-label-md">Ginger</span>
+</div>
+<div class="flex-shrink-0 flex items-center gap-sm p-sm bg-surface-container rounded-xl border border-outline-variant/30">
+<div class="w-10 h-10 rounded-lg overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A handful of bright vibrant green Indian chillies on a plain white surface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBiYyxaHdS92gmVePE6H2RR1RmTLam-hoEE5B2U2PbWnoMowdnWnxczM2DbvoNhR6TRPp-Vr55EeaaIbCvbG51vSExxUEA3Y6HZ0MHgRb4mGs6ZERTmWGZslxZV9K72JQKBAH6EV_HZ2zTla4gmfkSZr6Hg8-jkOUQ1n189NwDf5K2EOxvyKExEtx75OeopWSGv2Ewv032d2YQw1ULFyGmBfC4w9ykdtLz1m0yVNLRDyLvENlpVGEi91JlPvW7N2h7qXxn7BQgkoIty"/>
+</div>
+<span class="font-label-md text-label-md">Green Chillies</span>
+</div>
+<div class="flex-shrink-0 flex items-center gap-sm p-sm bg-surface-container-low rounded-xl border border-dashed border-outline-variant">
+<div class="w-10 h-10 flex items-center justify-center">
+<span class="material-symbols-outlined text-outline">add</span>
+</div>
+<span class="font-label-md text-label-md text-outline">Add more</span>
+</div>
+</div>
+<!-- Recipe Suggestions -->
+<div class="space-y-md">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-sm">Recipe Suggestions</h3>
+<!-- Recipe Card 1 -->
+<div class="group relative flex bg-white rounded-2xl overflow-hidden shadow-sm border border-outline-variant/20 hover:shadow-md transition-shadow">
+<div class="w-32 h-32 flex-shrink-0 relative">
+<img class="w-full h-full object-cover" data-alt="A steaming cup of traditional Indian Adrak Chai, or ginger tea, in a glass cup on a wooden coaster with cinnamon sticks and ginger root in the warm sun-drenched background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDaXuXV-lK6wF-p_pCvYvmWOndb6SxXTbhJH1FprdV2sQwoKeGEzk4-kCJgUpkUciEESSgU49boExYiwRCh-vNYoOhYnh5epIyQn9IIa33rPjDH-QbAZdKcbgpgE95XD-MLxjld_zATRxk6RAE79TKl32BLfzt8rRnvmgsWbfmRPwjyfzBhouUEvJBpv1ry9wWpXKnmcWUd6z8Ok67qJmh1VEBADtRhs1jJO4d7A2Pi7coFJBngrMwPKids9ZJPMauEaJ6mNtJJfxgz"/>
+<div class="absolute top-2 left-2 px-2 py-0.5 bg-secondary/80 backdrop-blur-sm text-white text-[10px] font-bold rounded-full">VEGAN</div>
+</div>
+<div class="flex-1 p-md flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start">
+<h4 class="font-headline-md text-headline-md text-on-surface">Adrak Chai</h4>
+<span class="material-symbols-outlined text-outline">bookmark</span>
+</div>
+<p class="text-on-surface-variant font-body-sm text-body-sm line-clamp-1">Classic Indian Ginger Tea for wellness.</p>
+</div>
+<div class="flex items-center gap-md">
+<div class="flex items-center gap-1 text-tertiary">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span class="font-label-md text-label-md">10 mins</span>
+</div>
+<div class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[16px]">local_fire_department</span>
+<span class="font-label-md text-label-md">Easy</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Recipe Card 2 -->
+<div class="group relative flex bg-white rounded-2xl overflow-hidden shadow-sm border border-outline-variant/20 hover:shadow-md transition-shadow">
+<div class="w-32 h-32 flex-shrink-0 relative">
+<img class="w-full h-full object-cover" data-alt="A vibrant plate of Chili Paneer, featuring cubes of fried cottage cheese tossed with bell peppers, green chillies, and ginger in a spicy dark soy-based sauce. Garnished with spring onions." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnHckjw0vwVeYs6sZ2Xwdo-phCa21p_d3WXzYkUTvGWdl5W0fOM6LA0JSLeUPcSV2qhb1e706aSf1xO3cPe5k3USBzVW0Qc9rjOkHzVCIIBt65HVS5X9_648GE-fIjPGAXVNxSOMAMaBBM4qTSF-mUO-5z_FFfEZysuLx059p2n3pv9jFNKaE6HcjJwicFRJ-Hn7R7EduMdLnp9XP6fpHKI8qRPmQkCf5HQiLCDbVkpbKWrLYxmtYooEDZBYVmA2GugO0d2f3aMbew"/>
+<div class="absolute top-2 left-2 px-2 py-0.5 bg-primary-container text-on-primary-container text-[10px] font-bold rounded-full">POPULAR</div>
+</div>
+<div class="flex-1 p-md flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start">
+<h4 class="font-headline-md text-headline-md text-on-surface">Chili Paneer</h4>
+<span class="material-symbols-outlined text-outline">bookmark</span>
+</div>
+<p class="text-on-surface-variant font-body-sm text-body-sm line-clamp-1">Indo-Chinese spicy stir-fry cottage cheese.</p>
+</div>
+<div class="flex items-center gap-md">
+<div class="flex items-center gap-1 text-tertiary">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span class="font-label-md text-label-md">25 mins</span>
+</div>
+<div class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[16px]">local_fire_department</span>
+<span class="font-label-md text-label-md">Medium</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Button -->
+<button class="mt-xl w-full h-[48px] bg-primary text-white rounded-full font-headline-md flex items-center justify-center gap-sm active:scale-[0.98] transition-transform shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined">restaurant_menu</span>
+                See All 12 Recipes
+            </button>
+</div>
+</div>
+<!-- Navigation Shell Placeholder Logic (Suppressed for task focus as per instructions) -->
+<script>
+        // Micro-interaction for bottom sheet
+        const sheet = document.getElementById('resultsSheet');
+        let startY = 0;
+        let currentY = 0;
+        let isDragging = false;
+
+        sheet.addEventListener('touchstart', (e) => {
+            startY = e.touches[0].clientY;
+            isDragging = true;
+        });
+
+        sheet.addEventListener('touchmove', (e) => {
+            if (!isDragging) return;
+            currentY = e.touches[0].clientY;
+            const diff = currentY - startY;
+            if (diff > 0) { // Dragging down
+                sheet.style.transform = `translateY(${diff}px)`;
+            }
+        });
+
+        sheet.addEventListener('touchend', (e) => {
+            isDragging = false;
+            const diff = currentY - startY;
+            if (diff > 100) {
+                // Minimize logic could go here
+                sheet.style.transform = 'translateY(80%)';
+            } else {
+                sheet.style.transform = 'translateY(0)';
+            }
+        });
+
+        // Simple animation delay for dots
+        document.querySelectorAll('.pulsing-dot').forEach((dot, index) => {
+            dot.style.animationDelay = `${index * 0.5}s`;
+        });
+    </script>
+</body></html>

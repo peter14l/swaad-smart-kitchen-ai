@@ -1,0 +1,100 @@
+name: Build and Release APK
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build signed release APKs
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          java-version: "17"
+          distribution: "temurin"
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: "stable"
+          cache: true
+
+      - run: flutter pub get
+
+      - name: Decode keystore
+        run: |
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode > android/app/swaad-release-keystore.jks
+
+      - name: Create key.properties
+        run: |
+          echo "storePassword=\${{ secrets.SIGNING_STORE_PASSWORD }}" > android/key.properties
+          echo "keyPassword=\${{ secrets.SIGNING_KEY_PASSWORD }}" >> android/key.properties
+          echo "keyAlias=\${{ secrets.SIGNING_KEY_ALIAS }}" >> android/key.properties
+          echo "storeFile=../app/swaad-release-keystore.jks" >> android/key.properties
+
+      - name: Build release APKs (split per ABI)
+        run: flutter build apk --release --split-per-abi
+
+      - name: Rename APKs with version tag
+        run: |
+          mkdir -p release-artifacts
+          VERSION=${GITHUB_REF_NAME#v}
+          for apk in build/app/outputs/flutter-apk/app-*-release.apk; do
+            abi=$(echo "$apk" | sed -E 's/.*app-(.*)-release\.apk/\1/')
+            cp "$apk" "release-artifacts/swaad-v${VERSION}-${abi}.apk"
+          done
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-apks
+          path: release-artifacts/
+
+  release:
+    name: Create GitHub release
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-apks
+          path: release-apks
+
+      - name: Generate release body
+        id: release_body
+        run: |
+          VERSION=${GITHUB_REF_NAME#v}
+          echo "body<<EOF" >> $GITHUB_OUTPUT
+          echo "## Swaad Smart Kitchen AI v$VERSION" >> $GITHUB_OUTPUT
+          echo "" >> $GITHUB_OUTPUT
+          echo "### APK Downloads (split by ABI)" >> $GITHUB_OUTPUT
+          echo "" >> $GITHUB_OUTPUT
+          for apk in release-apks/*.apk; do
+            name=$(basename "$apk")
+            size=$(ls -lh "$apk" | awk '{print $5}')
+            abi=$(echo "$name" | sed -E 's/swaad-v[^-]+-(.*)\.apk/\1/')
+            echo "- **$abi** (\`$name\`) — \`$size\`" >> $GITHUB_OUTPUT
+          done
+          echo "" >> $GITHUB_OUTPUT
+          echo "### Installation" >> $GITHUB_OUTPUT
+          echo "Download the APK matching your device architecture:" >> $GITHUB_OUTPUT
+          echo "- **arm64-v8a** — Modern Android devices (most phones since 2015)" >> $GITHUB_OUTPUT
+          echo "- **armeabi-v7a** — Older 32-bit Android devices" >> $GITHUB_OUTPUT
+          echo "- **x86_64** — Emulators and some tablets" >> $GITHUB_OUTPUT
+          echo "EOF" >> $GITHUB_OUTPUT
+
+      - name: Create release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: Swaad v${{ github.ref_name }}
+          body: ${{ steps.release_body.outputs.body }}
+          files: release-apks/*.apk
+          generate_release_notes: false

@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Swaad - Your Digital Heritage Kitchen</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&amp;family=Open+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#f4eddd",
+                        "surface-container-highest": "#e9e2d2",
+                        "on-primary-container": "#693800",
+                        "surface": "#fff9ec",
+                        "on-primary-fixed-variant": "#6d3a00",
+                        "secondary": "#056e00",
+                        "on-tertiary-fixed": "#001e2c",
+                        "primary-fixed-dim": "#ffb77a",
+                        "on-tertiary": "#ffffff",
+                        "outline": "#887364",
+                        "on-secondary-fixed-variant": "#035300",
+                        "on-background": "#1e1c12",
+                        "tertiary-container": "#93b7ce",
+                        "tertiary-fixed": "#c4e7ff",
+                        "surface-dim": "#e0dac9",
+                        "on-error": "#ffffff",
+                        "on-tertiary-container": "#24485c",
+                        "surface-container-high": "#eee8d7",
+                        "tertiary": "#3f6377",
+                        "inverse-primary": "#ffb77a",
+                        "surface-container-low": "#faf3e2",
+                        "tertiary-fixed-dim": "#a7cbe3",
+                        "on-secondary": "#ffffff",
+                        "on-surface-variant": "#554336",
+                        "surface-bright": "#fff9ec",
+                        "surface-tint": "#8f4e00",
+                        "primary-fixed": "#ffdcc2",
+                        "on-error-container": "#93000a",
+                        "error-container": "#ffdad6",
+                        "surface-variant": "#e9e2d2",
+                        "outline-variant": "#dbc2b0",
+                        "on-secondary-fixed": "#012200",
+                        "secondary-fixed-dim": "#72de5c",
+                        "on-tertiary-fixed-variant": "#264b5f",
+                        "on-secondary-container": "#067500",
+                        "on-primary-fixed": "#2e1500",
+                        "background": "#fff9ec",
+                        "secondary-container": "#8dfc75",
+                        "on-surface": "#1e1c12",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#ff9933",
+                        "inverse-surface": "#333025",
+                        "secondary-fixed": "#8dfc75",
+                        "primary": "#8f4e00",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-on-surface": "#f7f0df",
+                        "error": "#ba1a1a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "32px",
+                        "lg": "24px",
+                        "md": "16px",
+                        "gutter": "16px",
+                        "container-margin": "20px",
+                        "base": "4px",
+                        "xs": "8px",
+                        "sm": "12px"
+                    },
+                    "fontFamily": {
+                        "headline-xl": ["Be Vietnam Pro"],
+                        "body-sm": ["Open Sans"],
+                        "label-md": ["Open Sans"],
+                        "headline-md": ["Be Vietnam Pro"],
+                        "body-md": ["Open Sans"],
+                        "body-lg": ["Open Sans"],
+                        "headline-lg-mobile": ["Be Vietnam Pro"],
+                        "headline-lg": ["Be Vietnam Pro"]
+                    },
+                    "fontSize": {
+                        "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .filled-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+        .scrolling-touch {
+            -webkit-overflow-scrolling: touch;
+        }
+        .mandala-pattern {
+            background-image: radial-gradient(circle at 10px 10px, rgba(143, 78, 0, 0.03) 2px, transparent 0);
+            background-size: 40px 40px;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(8px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen font-body-md mandala-pattern pb-24">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface-dim sticky top-0 z-50 flex justify-between items-center px-container-margin py-sm w-full">
+<div class="flex items-center gap-sm">
+<button class="active:scale-95 transition-transform text-primary dark:text-primary-fixed-dim">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="flex items-center gap-xs">
+<img alt="Swaad Logo" class="h-8 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkRnUd6bAtJOY3aT197219qxh-AhSqnGVI2s1igrCmwgja9wnGQxmKjpP1c_Yt0P1UYp8BIyYIU8f7QkcmwzUcx4RbBmr83ON4Q_kTjTTubEsM5Lsug8N-xiMxmhKbC9K8PxUpQEMUeQlwFAiT5BFTlI49XE_D6JWzIdlO1zn6IkjTRrGg99nSfuvRGuI55KbrE1UxcXksf_AYOTSnvhp-HNcUewZKJrDfNIdcrjBuynO4dbWqRXCrMbneOnnCRPF3E0g3exL9dHaE"/>
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary dark:text-primary-fixed-dim">Swaad</span>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="relative hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+<span class="absolute -top-1 -right-1 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container">
+<img class="w-full h-full object-cover" data-alt="A professional and friendly portrait of a young Indian chef wearing a white toque, smiling warmly, studio lighting with a soft warm cream background consistent with a culinary lifestyle brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuABtlQOnyat9kGo-cDgimUcyklTPAsUrybAGMzy8qu8jQcSS1_CS1kr2oYl8-RKXumUk20AnDdLUpwCAoa-bWZY0tyqNsbf-tSp8wI5NQmGYrJFemf9fFH_JCl2L-GnTW2pHEGo1NoRe68mJPOFcrX68Ji9V_NQY4l8ukkN1eI339UBmg8fTyNIKhWvUd9FZ3x4dhKXSd7t5XAeb-N-ypWl5Z4IHTbYnMdreXjD6aZoiGOD9_122cJwuq8J0Bd_U7ere__XjeNwfwHA"/>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-container-margin pt-md">
+<!-- Welcome Greeting -->
+<section class="mb-lg">
+<div class="flex items-baseline gap-xs">
+<h1 class="font-headline-xl text-headline-xl text-primary leading-tight">Namaste,</h1>
+<span class="text-on-surface-variant font-headline-md text-headline-md">Ananya</span>
+</div>
+<p class="text-on-surface-variant font-body-lg text-body-lg">Ready to cook something soulful today?</p>
+</section>
+<!-- Daily Special Hero Card -->
+<section class="mb-xl">
+<div class="relative w-full rounded-xl overflow-hidden shadow-[0_4px_12px_rgba(46,82,102,0.08)] bg-surface-container-lowest group cursor-pointer active:scale-[0.98] transition-transform duration-300">
+<div class="h-64 sm:h-80 w-full overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A vibrant, steam-rising bowl of authentic Butter Chicken with a dollop of cream and fresh cilantro on top. The background features warm earthy tones, rustic Indian pottery, and soft golden hour lighting, reflecting a premium digital heritage culinary aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBL5nB55N1R5rQjp03Y30I26OyVdhbABbiyVbI3OFJLkvEACcst-nwKK-OxfCjItBNITbEzlV4L25AD3OOL9CcodBDdILpMx1QuKhhqWPVBt_WDAmXyZgA6a2awIOHSgbD4T8CGnu06pS4_M5Ys77UTtAkrSMXvIoQiyfGsNEHGbM9DRMlRxtIHfDiJEBgfKFuXT83hMJu1hVoqcJzJVo5SUAAzR_fs7DQZ7L5TDApzT8Kove7vbaeBD6cAlrIAZQN2IoNeLzQoyJEv"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+</div>
+<div class="absolute bottom-0 p-lg w-full">
+<div class="flex justify-between items-end">
+<div class="flex flex-col gap-xs">
+<span class="bg-secondary text-on-secondary px-sm py-1 rounded-full text-xs font-bold uppercase tracking-wider self-start">Daily Special</span>
+<h2 class="text-white font-headline-lg text-headline-lg">Smoky Makhani Murgh</h2>
+<div class="flex gap-md text-white/90 items-center">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+<span class="text-body-sm font-label-md">45 mins</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px] text-primary-container filled-icon">star</span>
+<span class="text-body-sm font-label-md">4.9 (1.2k)</span>
+</div>
+</div>
+</div>
+<button class="bg-primary-container text-on-primary-container p-md rounded-full shadow-lg active:scale-90 transition-transform">
+<span class="material-symbols-outlined font-bold">play_arrow</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Voice Search Anchor -->
+<section class="mb-xl">
+<div class="bg-primary-container/20 border-2 border-primary-container/40 p-md rounded-xl flex items-center justify-between">
+<div class="flex items-center gap-md">
+<div class="bg-primary-container p-sm rounded-full text-on-primary-container">
+<span class="material-symbols-outlined filled-icon">mic</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-primary">"How do I make Paneer?"</h3>
+<p class="text-on-surface-variant font-body-sm text-body-sm">Tap to search by voice</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary">chevron_right</span>
+</div>
+</section>
+<!-- Category: Popular Indian Spices (Horizontal Scroll) -->
+<section class="mb-xl">
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-headline-md text-headline-md text-on-surface">Popular Indian Spices</h3>
+<button class="text-primary font-label-md text-label-md">View All</button>
+</div>
+<div class="flex gap-md overflow-x-auto pb-base scrolling-touch no-scrollbar">
+<!-- Spice Item 1 -->
+<div class="flex-shrink-0 w-32 flex flex-col items-center gap-sm group">
+<div class="w-32 h-32 rounded-full overflow-hidden border-4 border-surface-container-high group-hover:border-primary-container transition-colors p-2 bg-white">
+<img class="w-full h-full object-cover rounded-full" data-alt="A top-down macro shot of high-quality organic Turmeric powder in a small wooden bowl. The golden-orange color is vivid, set against a warm cream surface with scattered cinnamon sticks, highlighting Indian heritage and natural ingredients." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDi2N739y3QTnaGt7oq7-cENIKHYuaLnJnau0BT1iNyLCZw5KB5xF-SW5vpncUdmf7oJA6xk6XZVymB62SKuGiighO8g5l1fAgnJgqILqHUJOzChFnweju5J5shMCvz1MeE1dozbr3_SAPvGcrj2RlOfmRM2k3_0RDsuOC24NqMSQ6_eCrISlSjwyMUtV7IBS4L5hKqmQ8pXHfDtjIqiJ6Wkv9KMO-l5KYMw39t46N9DTf6pHICZcIgey2oGxE1TQegW01LNGgS1eV6"/>
+</div>
+<p class="font-label-md text-label-md text-on-surface-variant group-hover:text-primary transition-colors">Turmeric</p>
+</div>
+<!-- Spice Item 2 -->
+<div class="flex-shrink-0 w-32 flex flex-col items-center gap-sm group">
+<div class="w-32 h-32 rounded-full overflow-hidden border-4 border-surface-container-high group-hover:border-primary-container transition-colors p-2 bg-white">
+<img class="w-full h-full object-cover rounded-full" data-alt="A close-up of fresh whole Green Cardamom pods in a handcrafted clay dish. The pods are plump and bright green, arranged artistically with a soft bokeh background of an Indian spice market, warm corporate and tactile aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUFjGXMpS1ts261eF2nHE7YuEuamAChmc8bLjiL_UsOHKL2nyI7LSBKkV2F7y3oopd_XvqgvoxvXJmW9WKGYk6k8ANmbEvuCAP27wyhstqdq1nKAJwKmT8C6sZtw2DupNXJgxdwD7D8O_vj35wDhKGUpyiqj0zHTdeTK18xya8T7XiUtqsQ7KDc0iERcsxfoOGS0JipGDaVG_JYLfDr7eMGAwbjT9AzxMadXRRrRYYOpSvqk0sGGt9rWZOuMhVOy0gdZi2kY-uCpQT"/>
+</div>
+<p class="font-label-md text-label-md text-on-surface-variant group-hover:text-primary transition-colors">Cardamom</p>
+</div>
+<!-- Spice Item 3 -->
+<div class="flex-shrink-0 w-32 flex flex-col items-center gap-sm group">
+<div class="w-32 h-32 rounded-full overflow-hidden border-4 border-surface-container-high group-hover:border-primary-container transition-colors p-2 bg-white">
+<img class="w-full h-full object-cover rounded-full" data-alt="A pile of premium whole Kashmiri Red Chilies, showing their characteristic wrinkled texture and deep vibrant crimson color. Set on a rustic dark stone slab with soft warm lighting to emphasize the rich texture and culinary depth." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4x9m29WupvsKv7XVNZrL3S3YbepmQJ-_XV8b9uGzAA0XDEpsBSS-I_rVKQoitedwVgXxUspbN4Pf-gsqmLqF1KqGrc96dWoWw4ZWX_GewdVeeWu8v_zLIejv6Iu3sU9FDqN7K9Toa-sqxBtqyORnS_sH9Fh_L0RQcOGOhdsSkjAxm6QkAmIG-DzGc7tvgj8ryaYqVye6g0hNUC8z4nRARONraiopay7YD05T64NxSrYc4cpQ0VlVwZdVXz7-mD1PgxvfmcvCzDAhb"/>
+</div>
+<p class="font-label-md text-label-md text-on-surface-variant group-hover:text-primary transition-colors">Kashmiri Chili</p>
+</div>
+<!-- Spice Item 4 -->
+<div class="flex-shrink-0 w-32 flex flex-col items-center gap-sm group">
+<div class="w-32 h-32 rounded-full overflow-hidden border-4 border-surface-container-high group-hover:border-primary-container transition-colors p-2 bg-white">
+<img class="w-full h-full object-cover rounded-full" data-alt="Golden-brown toasted Cumin seeds in a decorative brass spoon. The seeds are detailed and sharp, with a light dusting of powder around them, set against a neutral, warm cream background for a professional food design look." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkydfFcpIJ1QEvbmhc4HZ-dHFf3y4fk74pAoUcbgoq9CJY4K3demx11hi3PkBXZHRIWjiil7ynrVn35do2zrxQr3Lk3phKcENNC1v-pqZR4Fvfpg5WO-fmAfTQyEE_7bK36lICXJNMZUKdDth_c16MyHkJpc-t--azzn6kmrA6wAdoq4VV50YSGTwtbTYUGSbIKJhkdyB8dGRvOsfUS_eDmgTuC6FeXPG_NDWBkATSE-D2sLF9o8ZltS82VlpnWnECUOucrVSh7Qz0"/>
+</div>
+<p class="font-label-md text-label-md text-on-surface-variant group-hover:text-primary transition-colors">Cumin</p>
+</div>
+</div>
+</section>
+<!-- Category: Quick Breakfast -->
+<section class="mb-xl">
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-headline-md text-headline-md text-on-surface">Quick Breakfast</h3>
+<button class="text-primary font-label-md text-label-md">View All</button>
+</div>
+<div class="flex gap-md overflow-x-auto pb-base scrolling-touch no-scrollbar">
+<!-- Breakfast Card 1 -->
+<div class="flex-shrink-0 w-64 bg-surface-container-low rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+<div class="h-40 relative">
+<img class="w-full h-full object-cover" data-alt="A plate of golden, crispy Rava Dosa served with coconut chutney and sambar in small bowls. The setting is bright and clean, typical of a modern healthy breakfast, with soft morning sunlight filtering through a window." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAShP2k7wpSbgkT7jU7LBk7gKgx3LKqlEHWD54dsW6PKtB8AXy6box4AvupByH-IzkuR4YeuvpChEGQz3AR9-5WEM89kS2M5UGS0mnNqIuxtBrAclOFBMbKjYpnKYCqCETBaJSeJ3t4LrDz6hNe6ivi4eXv4Fo9s1B78UrYu_FWVEROM1YzFpkYezeUYIGLKTUhC43vCwlT98IP3VUGd0UBZ4uaDp1KO6SIqaRgpGkAJAzk1f159zRYSbDZkWqeqqOcyKjPDCLa_KtJ"/>
+<div class="absolute top-2 right-2 bg-white/90 backdrop-blur p-1 rounded-full text-primary">
+<span class="material-symbols-outlined text-sm filled-icon">favorite</span>
+</div>
+</div>
+<div class="p-md">
+<h4 class="font-headline-md text-headline-md text-on-surface mb-xs truncate">Instant Rava Dosa</h4>
+<div class="flex justify-between items-center">
+<span class="text-secondary font-label-md text-label-md">15 mins • Easy</span>
+<div class="bg-surface-container-highest px-2 py-1 rounded text-[10px] font-bold text-on-surface-variant uppercase">Vegetarian</div>
+</div>
+</div>
+</div>
+<!-- Breakfast Card 2 -->
+<div class="flex-shrink-0 w-64 bg-surface-container-low rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+<div class="h-40 relative">
+<img class="w-full h-full object-cover" data-alt="A colorful bowl of Kanda Poha garnished with fresh pomegranate seeds, sev, and coriander. The dish is presented on a minimalist white ceramic plate, creating a high-contrast and fresh aesthetic suitable for a modern recipe app." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvsmVoVNNJctN1r-VX43a2FeaYuJSTr7810mqhJ_qvhGYCm6e32R5uHYScmziAcK9hXUMbyGdgjh5rv8TMs81f1-YqDLJtMrMgd_-Qhw4VqRCkgYNGE620bx54D2t491JvbR4tE2MxKP0OgGWNhbDZTDczqM8KuJ0NToRMKvXxZcWWmbl7-YA-TsSkzCj7RcxSCr-fGKJB4tr73C0PhwVtV7DBujVegcq7FwolJ73HZSaoqxIQJjTM9ciHv-NmJ6fHqR-LH3m5RCHz"/>
+<div class="absolute top-2 right-2 bg-white/90 backdrop-blur p-1 rounded-full text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">favorite</span>
+</div>
+</div>
+<div class="p-md">
+<h4 class="font-headline-md text-headline-md text-on-surface mb-xs truncate">Indori Kanda Poha</h4>
+<div class="flex justify-between items-center">
+<span class="text-secondary font-label-md text-label-md">10 mins • Quick</span>
+<div class="bg-surface-container-highest px-2 py-1 rounded text-[10px] font-bold text-on-surface-variant uppercase">Vegan</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Category: Festive Special (Asymmetric / Masonry vibe) -->
+<section class="mb-xl pb-10">
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-headline-md text-headline-md text-on-surface">Festive Special</h3>
+<span class="bg-primary text-white text-[10px] px-2 py-1 rounded-full uppercase font-bold tracking-widest animate-pulse">New Season</span>
+</div>
+<div class="grid grid-cols-2 gap-md">
+<div class="col-span-2 relative h-48 rounded-xl overflow-hidden shadow-sm group">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A majestic spread of a traditional Royal Hyderabadi Biryani with saffron-infused rice and tender meat, garnished with fried onions and mint. The scene is opulently lit with candles and warm highlights, suggesting a festive celebratory mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdoZsYbQAuWt2ddagYz8OZqJ2bEU2c-fd_dGiKEuH8KiIMcyodibuzxDKrliNXoZ8K7HlB49xZS6mvdgxq3X27kHaflFOsBs1-dyQoFyFPTA99FOkL3g0luyAQwHegZ5Rt3NJp1aNoBZY-tPjCpWbjZiOpums9Z7JW1Tt8tP42BOrCfDLIya22YBxfxkFF9DxhWMCU6IG91nuLecL6-O3ghZ3-XzJDvcE-ebaT_qSpJZ0cdw7jiAY_S0AsXTIdqQ5401JuTch1XUVG"/>
+<div class="absolute inset-0 bg-black/40 flex flex-col justify-end p-md">
+<h4 class="text-white font-headline-lg text-headline-lg">Royal Biryani Feast</h4>
+<p class="text-white/80 font-body-sm text-body-sm">Master the art of layering</p>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-xl p-md flex flex-col gap-sm shadow-sm">
+<div class="h-24 rounded-lg overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Close up of a stack of golden syrupy Jalebis being prepared, with vibrant orange color and glistening sugar coating. The background is a warm blurred kitchen setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEspi0TODNP9vU7sH9Woo8G2Ow_8d8vCxkUODSmp3up3yNornaCYvOxCMHfdLPqBPghnzwlhQ_KK3Ol8lm2H2apMQsY0xYLWmLVmS32yoFMQO1GpioWvRQEXx0Mvwvs2mVldngydn9pareRjay9m7lDsCTXshNgvQbQvR_bicKvjRsmrgK3VkeYePJwDgOQIB-91smPtsrwe6jK0-h4p7KQmfEec_m3t3tphuZBQlErov5UceDM-NR_b5wGQy_IrmkKspvEmmfa748"/>
+</div>
+<h4 class="font-headline-md text-headline-md text-on-surface">Kesari Jalebi</h4>
+<span class="text-primary font-label-md text-label-md">Festive Sweet</span>
+</div>
+<div class="bg-surface-container-low rounded-xl p-md flex flex-col gap-sm shadow-sm">
+<div class="h-24 rounded-lg overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A bowl of creamy Gajar ka Halwa garnished with chopped almonds and pistachios. The lighting is warm and cozy, evoking winter festive feelings in India." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAv4H0pGKy6IYOFSddvpoY9MyJkO00_sHdT2NExhYyyfY844HyQSW-0Az5MTiyF09xc2VMJ1n9gVttMbsV94efe7MjzjPX4QnL0DLuRxt3PsV9AQQ0Zh-Uu6NQrYgWiy9xv66U5Dt7fQFf3vbte9g3eprzzLagYVS5J5fZgeNoQofhzhStBlHPnk10IJ4IFbruWQ1vh3W3CyKy2Vf4B23EW99wOaEuli_pa1GAcmnnQ2YMxWUEzrSYHx1rBrqdo9KvXf2z9M9MyrhyW"/>
+</div>
+<h4 class="font-headline-md text-headline-md text-on-surface">Gajar Halwa</h4>
+<span class="text-primary font-label-md text-label-md">Winter Classic</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-xs py-sm pb-safe bg-surface-container/80 dark:bg-surface-container-highest/80 backdrop-blur-md shadow-lg rounded-t-xl">
+<!-- Home (Active) -->
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim font-bold active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined filled-icon">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<!-- Search -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-highest/50 dark:hover:bg-surface-variant/50 active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">search</span>
+<span class="font-label-md text-label-md">Search</span>
+</a>
+<!-- Pantry -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-highest/50 dark:hover:bg-surface-variant/50 active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">shopping_basket</span>
+<span class="font-label-md text-label-md">Pantry</span>
+</a>
+<!-- Recipes -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-highest/50 dark:hover:bg-surface-variant/50 active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">restaurant_menu</span>
+<span class="font-label-md text-label-md">Recipes</span>
+</a>
+<!-- Planner -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-highest/50 dark:hover:bg-surface-variant/50 active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="font-label-md text-label-md">Planner</span>
+</a>
+</nav>
+<!-- Floating Action Button (FAB) - Suppressed on sub-pages, shown on home for quick recipe creation -->
+<button class="fixed bottom-24 right-container-margin w-14 h-14 bg-primary text-white rounded-full shadow-2xl flex items-center justify-center active:scale-95 transition-transform z-40">
+<span class="material-symbols-outlined font-bold text-3xl">add</span>
+</button>
+<script>
+        // Simple micro-interaction for spice items
+        document.querySelectorAll('.flex-shrink-0').forEach(item => {
+            item.addEventListener('touchstart', () => {
+                item.style.transform = 'scale(0.95)';
+            });
+            item.addEventListener('touchend', () => {
+                item.style.transform = 'scale(1)';
+            });
+        });
+
+        // Hide Bottom Nav on Scroll Down, Show on Scroll Up (Optional UX improvement)
+        let lastScrollTop = 0;
+        const nav = document.querySelector('nav');
+        const fab = document.querySelector('button.fixed.bottom-24');
+
+        window.addEventListener('scroll', () => {
+            let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            if (scrollTop > lastScrollTop && scrollTop > 100) {
+                nav.style.transform = 'translateY(100%)';
+                nav.style.transition = 'transform 0.3s ease-in-out';
+                fab.style.transform = 'scale(0)';
+                fab.style.transition = 'transform 0.2s ease-in-out';
+            } else {
+                nav.style.transform = 'translateY(0)';
+                fab.style.transform = 'scale(1)';
+            }
+            lastScrollTop = scrollTop;
+        });
+    </script>
+</body></html>
