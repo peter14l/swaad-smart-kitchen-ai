@@ -97,7 +97,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_name }}
-          name: Swaad v${{ github.ref_name }}
+          name: Swaad ${{ github.ref_name }}
           body: ${{ steps.release_body.outputs.body }}
           files: release-apks/*.apk
           generate_release_notes: false
